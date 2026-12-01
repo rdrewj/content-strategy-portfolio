@@ -1,0 +1,490 @@
+{
+  "schema_version": "1.0",
+  "dataset": "Content Layer demonstration standards",
+  "disclaimer": "Fictional illustrative standards. Not Schwab policies, compliance advice, or verified regulatory requirements.",
+  "updated": "2026-12-01",
+  "standards": [
+    {
+      "id": "A11Y-001",
+      "title": "Use descriptive link text",
+      "category": "Accessibility",
+      "severity": "high",
+      "evaluation": "deterministic",
+      "status": "approved",
+      "owner": "Content Design",
+      "version": "1.0",
+      "applies_to": [
+        "Links",
+        "Navigation"
+      ],
+      "rule": "Links must describe the destination or action without relying solely on surrounding copy.",
+      "rationale": "Specific link text helps people scanning a page and people navigating by links using assistive technology.",
+      "avoid": [
+        "click here",
+        "read more",
+        "learn more"
+      ],
+      "prefer": [
+        "View transaction details",
+        "Compare account types"
+      ],
+      "tags": [
+        "links",
+        "screen readers"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "LANG-001",
+      "title": "Prefer familiar, direct language",
+      "category": "Language",
+      "severity": "medium",
+      "evaluation": "deterministic",
+      "status": "approved",
+      "owner": "Content Design",
+      "version": "1.0",
+      "applies_to": [
+        "All UI"
+      ],
+      "rule": "Prefer familiar words over unnecessarily formal alternatives when meaning is unchanged.",
+      "rationale": "Everyday vocabulary reduces interpretation effort.",
+      "avoid": [
+        "utilize",
+        "commence",
+        "facilitate",
+        "subsequent",
+        "executed"
+      ],
+      "prefer": [
+        "use",
+        "start",
+        "help",
+        "next",
+        "completed"
+      ],
+      "tags": [
+        "plain language"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "LANG-002",
+      "title": "Remove unnecessary qualifiers",
+      "category": "Language",
+      "severity": "low",
+      "evaluation": "deterministic",
+      "status": "approved",
+      "owner": "Content Design",
+      "version": "1.0",
+      "applies_to": [
+        "All UI"
+      ],
+      "rule": "Remove words that add length without helping the customer understand the next step.",
+      "rationale": "Concise UI content improves scanning.",
+      "avoid": [
+        "successfully",
+        "please note that",
+        "in order to"
+      ],
+      "prefer": [
+        "Your transfer is complete",
+        "To continue"
+      ],
+      "tags": [
+        "conciseness"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "LANG-003",
+      "title": "Use active voice when agency is clear",
+      "category": "Language",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Content Design",
+      "version": "1.0",
+      "applies_to": [
+        "Notifications",
+        "Instructions"
+      ],
+      "rule": "State who takes the action when that actor is known and relevant.",
+      "rationale": "Active constructions make responsibilities easier to identify.",
+      "avoid": [
+        "The request was submitted"
+      ],
+      "prefer": [
+        "We received your request"
+      ],
+      "tags": [
+        "voice"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "TERM-001",
+      "title": "Distinguish balances from available funds",
+      "category": "Terminology",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Product Content",
+      "version": "1.0",
+      "applies_to": [
+        "Account balances",
+        "Transfers"
+      ],
+      "rule": "Use account balance and available to withdraw only when the underlying financial meaning supports that distinction.",
+      "rationale": "Customers may interpret balances as spendable or withdrawable cash.",
+      "avoid": [
+        "Your money is ready"
+      ],
+      "prefer": [
+        "Available to withdraw"
+      ],
+      "tags": [
+        "financial services",
+        "precision"
+      ],
+      "review_cycle_days": 90
+    },
+    {
+      "id": "TERM-002",
+      "title": "Use consistent names for transactions",
+      "category": "Terminology",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Product Content",
+      "version": "1.0",
+      "applies_to": [
+        "Activity",
+        "Confirmations"
+      ],
+      "rule": "Use the product's approved transaction terms consistently across lists, details, and messages.",
+      "rationale": "Terminology drift makes related activity harder to recognize.",
+      "avoid": [
+        "Operation complete"
+      ],
+      "prefer": [
+        "Transfer complete"
+      ],
+      "tags": [
+        "consistency"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "COMP-001",
+      "title": "Buttons describe the intended action",
+      "category": "Components",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Design Systems",
+      "version": "1.0",
+      "applies_to": [
+        "Buttons"
+      ],
+      "rule": "Use a verb-led label describing the immediate action; avoid generic completion labels where specifics are available.",
+      "rationale": "Action labels help people predict what happens next.",
+      "avoid": [
+        "Submit",
+        "OK"
+      ],
+      "prefer": [
+        "Review transfer",
+        "Save changes"
+      ],
+      "tags": [
+        "buttons"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "COMP-002",
+      "title": "Confirmation messages state the outcome",
+      "category": "Components",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Content Design",
+      "version": "1.0",
+      "applies_to": [
+        "Confirmations",
+        "Notifications"
+      ],
+      "rule": "State the actual result and the next relevant step. Do not imply settlement when an action is merely requested.",
+      "rationale": "Clear confirmations build appropriate expectations.",
+      "avoid": [
+        "All done!"
+      ],
+      "prefer": [
+        "We received your transfer request"
+      ],
+      "tags": [
+        "confirmation",
+        "accuracy"
+      ],
+      "review_cycle_days": 120
+    },
+    {
+      "id": "COMP-003",
+      "title": "Errors explain recovery",
+      "category": "Components",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Design Systems",
+      "version": "1.0",
+      "applies_to": [
+        "Errors"
+      ],
+      "rule": "Explain what went wrong in user terms and provide a practical recovery path when known.",
+      "rationale": "Actionable errors help users complete their intended task.",
+      "avoid": [
+        "Error 500"
+      ],
+      "prefer": [
+        "We couldn't load your account details. Try again."
+      ],
+      "tags": [
+        "errors"
+      ],
+      "review_cycle_days": 120
+    },
+    {
+      "id": "TRUST-001",
+      "title": "Avoid unsupported certainty",
+      "category": "Trust & Risk",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Risk & Compliance",
+      "version": "1.0",
+      "applies_to": [
+        "All UI"
+      ],
+      "rule": "Do not guarantee speed, availability, safety, or financial outcomes without approved support.",
+      "rationale": "Confident language can misrepresent uncertainty and risk.",
+      "avoid": [
+        "Guaranteed approval",
+        "Instant access"
+      ],
+      "prefer": [
+        "Approval is subject to review"
+      ],
+      "tags": [
+        "risk",
+        "claims"
+      ],
+      "review_cycle_days": 90
+    },
+    {
+      "id": "TRUST-002",
+      "title": "Make material caveats accessible",
+      "category": "Trust & Risk",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "draft",
+      "owner": "Risk & Compliance",
+      "version": "0.2",
+      "applies_to": [
+        "Promotions",
+        "Financial products"
+      ],
+      "rule": "Present material conditions where customers can reasonably encounter them before deciding.",
+      "rationale": "Important qualifications should not be hidden behind persuasive claims.",
+      "avoid": [
+        "No fees!"
+      ],
+      "prefer": [
+        "See fees and eligibility requirements"
+      ],
+      "tags": [
+        "disclosure"
+      ],
+      "review_cycle_days": 90
+    },
+    {
+      "id": "STRUCT-001",
+      "title": "Use headings to establish hierarchy",
+      "category": "Structure",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Content Design",
+      "version": "1.0",
+      "applies_to": [
+        "Pages",
+        "Forms"
+      ],
+      "rule": "Use descriptive headings that follow the information hierarchy of the experience.",
+      "rationale": "Heading structure helps scanning and assistive navigation.",
+      "avoid": [
+        "Important information"
+      ],
+      "prefer": [
+        "Before you transfer money"
+      ],
+      "tags": [
+        "headings",
+        "information architecture"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "STRUCT-002",
+      "title": "Group related form instructions",
+      "category": "Structure",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Design Systems",
+      "version": "1.0",
+      "applies_to": [
+        "Forms"
+      ],
+      "rule": "Keep instructions near the field or set of fields they govern.",
+      "rationale": "Proximity makes guidance easier to act on.",
+      "avoid": [
+        "See instructions at top of page"
+      ],
+      "prefer": [
+        "Enter the nine-digit routing number"
+      ],
+      "tags": [
+        "forms"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "A11Y-002",
+      "title": "Do not use color alone to convey status",
+      "category": "Accessibility",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Accessibility",
+      "version": "1.0",
+      "applies_to": [
+        "Status indicators",
+        "Charts"
+      ],
+      "rule": "Provide text or other non-color indicators for important states.",
+      "rationale": "Status must remain understandable to people who cannot distinguish visual colors.",
+      "avoid": [
+        "Red means failed"
+      ],
+      "prefer": [
+        "Failed — action required"
+      ],
+      "tags": [
+        "inclusive design"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "A11Y-003",
+      "title": "Write useful accessible names",
+      "category": "Accessibility",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Accessibility",
+      "version": "1.0",
+      "applies_to": [
+        "Icons",
+        "Controls"
+      ],
+      "rule": "Give interactive controls an accessible name that communicates their purpose.",
+      "rationale": "An icon alone may not communicate meaning to screen reader users.",
+      "avoid": [
+        "button"
+      ],
+      "prefer": [
+        "Close account details"
+      ],
+      "tags": [
+        "accessible names"
+      ],
+      "review_cycle_days": 180
+    },
+    {
+      "id": "GOV-001",
+      "title": "Provide a named standard owner",
+      "category": "Governance",
+      "severity": "high",
+      "evaluation": "metadata",
+      "status": "approved",
+      "owner": "Content Operations",
+      "version": "1.0",
+      "applies_to": [
+        "Standards"
+      ],
+      "rule": "Every standard must have an accountable owner, approval state, and version.",
+      "rationale": "Governance depends on clear accountability and maintenance.",
+      "avoid": [
+        "Unowned guidance"
+      ],
+      "prefer": [
+        "Owner: Content Design"
+      ],
+      "tags": [
+        "ownership",
+        "metadata"
+      ],
+      "review_cycle_days": 90
+    },
+    {
+      "id": "GOV-002",
+      "title": "Separate guidance from policy requirements",
+      "category": "Governance",
+      "severity": "high",
+      "evaluation": "human-review",
+      "status": "approved",
+      "owner": "Risk & Compliance",
+      "version": "1.0",
+      "applies_to": [
+        "Standards"
+      ],
+      "rule": "Identify which rules are editorial preferences and which are derived from authoritative compliance requirements.",
+      "rationale": "Different authority levels require different approval and exception pathways.",
+      "avoid": [
+        "Treat all guidelines as laws"
+      ],
+      "prefer": [
+        "Link a requirement to its approved policy source"
+      ],
+      "tags": [
+        "provenance"
+      ],
+      "review_cycle_days": 90
+    },
+    {
+      "id": "GOV-003",
+      "title": "Keep an audit trail for changes",
+      "category": "Governance",
+      "severity": "medium",
+      "evaluation": "human-review",
+      "status": "draft",
+      "owner": "Content Operations",
+      "version": "0.1",
+      "applies_to": [
+        "Standards"
+      ],
+      "rule": "Record material changes, reviewers, decisions, and effective dates before publication.",
+      "rationale": "Traceable revisions support maintenance and oversight.",
+      "avoid": [
+        "Silent edits"
+      ],
+      "prefer": [
+        "Version history and approval record"
+      ],
+      "tags": [
+        "versioning"
+      ],
+      "review_cycle_days": 90
+    }
+  ]
+}
