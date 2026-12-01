@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Content Layer | Drew Johnson</title>
+<meta name="description" content="A working prototype exploring machine-readable content standards, traceable evaluation, and enterprise content governance." />
+<link rel="canonical" href="https://www.rdrewj.com/case-studies/content-layer.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/site.css" />
+<link rel="stylesheet" href="/assets/editorial.css" />
+</head>
+<body>
+<header class="site-header"><a class="site-name" href="/">Drew Johnson<span class="name-period">.</span></a><nav class="site-nav" aria-label="Main navigation"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav></header>
+<main class="cs-page">
+<div class="cs-back"><a href="/#work">&larr; The Work</a></div>
+<article class="cs-article">
+<p class="cs-eyebrow">Independent experiment / 2026</p>
+<h1 class="cs-title">From writing standards to content infrastructure</h1>
+<p class="cs-lede">Content Layer is a working prototype for making enterprise content standards usable by people and, eventually, AI systems. It explores how structured knowledge, traceable evaluation, and governance can work together.</p>
+<p class="cs-body"><a class="text-link" href="/lab/">Explore Content Layer &rarr;</a></p>
+<div class="cs-meta">
+<div class="cs-meta-item"><p>Organization</p><p>Independent</p></div>
+<div class="cs-meta-item"><p>Role</p><p>Product direction and content architecture, with AI-assisted implementation</p></div>
+<div class="cs-meta-item"><p>Stack</p><p>HTML · CSS · JavaScript · JSON · GitHub · Vercel</p></div>
+<div class="cs-meta-item"><p>Status</p><p>Early working prototype</p></div>
+</div>
+<hr class="cs-rule">
+<p class="cs-section-label">The problem</p>
+<h2 class="cs-h2">Documentation alone cannot govern generated content</h2>
+<p class="cs-body">Traditional writing guides depend on people finding, interpreting, and applying guidance. As AI becomes part of design and production workflows, those same standards need to be retrievable and interpretable by software. A prompt alone cannot establish which guidance is authoritative, current, or applicable.</p>
+<blockquote class="cs-blockquote"><p>What if content standards were not just documents, but structured knowledge that applications could use?</p></blockquote>
+<hr class="cs-rule">
+<p class="cs-section-label">The prototype</p>
+<h2 class="cs-h2">Knowledge, evaluation, and stewardship</h2>
+<figure class="cs-artifact">
+<figcaption class="cs-artifact-label"><strong>Fig. 01</strong> — Current architecture</figcaption>
+<div class="cs-flow">
+<div class="cs-flow-step"><p class="cs-flow-step-title">Knowledge</p><p class="cs-flow-step-desc">A searchable JSON repository with stable IDs, rules, rationale, examples, applicability, and lifecycle metadata.</p></div>
+<div class="cs-flow-step"><p class="cs-flow-step-title">Evaluation</p><p class="cs-flow-step-desc">Three deterministic phrase checks that reference approved standards and explain potential issues.</p></div>
+<div class="cs-flow-step"><p class="cs-flow-step-title">Governance</p><p class="cs-flow-step-desc">A read-only view of ownership, approval status, versions, and review cadence.</p></div>
+</div>
+<figcaption class="cs-artifact-caption">The prototype separates the knowledge repository from the interface. The checks currently reference rule IDs but still define phrase patterns in application code.</figcaption>
+</figure>
+<p class="cs-body">The library contains 18 fictional financial-services standards across seven categories. Users can search and filter guidance, inspect individual rules, and try an evaluator that connects findings to specific standards. No proprietary employer materials are used.</p>
+<hr class="cs-rule">
+<p class="cs-section-label">Design decisions</p>
+<h2 class="cs-h2">Make authority and limitations visible</h2>
+<p class="cs-body">The prototype distinguishes approved guidance from drafts, and deterministic checks from judgments that require human review. A phrase match is a signal to investigate, not proof of a violation. The absence of matches does not establish accessibility, accuracy, or regulatory compliance.</p>
+<p class="cs-body">The next architectural challenge is to move executable rule definitions into the knowledge model, represent exceptions and source authority, and make applicability explicit before introducing semantic evaluation.</p>
+<hr class="cs-rule">
+<p class="cs-section-label">Future direction</p>
+<h2 class="cs-h2">A shared content intelligence layer</h2>
+<p class="cs-body">The longer-term vision is a governed knowledge layer that design tools, copilots, and AI agents can query through APIs or the Model Context Protocol (MCP). Retrieval-augmented generation could supply relevant approved standards during generation and evaluation, with citations and human review. Version history, approvals, and exceptions would support ongoing stewardship.</p>
+<p class="cs-body">These are proposed capabilities, not implemented features. The current release makes no model calls and has no live approval workflow, MCP server, or retrieval-augmented generation.</p>
+<hr class="cs-rule">
+<p class="cs-section-label">Explore the work</p>
+<h2 class="cs-h2">Try the prototype</h2>
+<p class="cs-body">Browse the standards, evaluate a sample of interface copy, and inspect the governance metadata.</p>
+<p class="cs-body"><a class="text-link" href="/lab/">Open Content Layer &rarr;</a></p>
+</article>
+</main>
+<footer class="site-footer"><a class="footer-mark" href="/">Drew Johnson</a><p class="footer-copy">© 2026 · <a href="/privacy.html">Privacy</a></p></footer>
+</body>
+</html>
