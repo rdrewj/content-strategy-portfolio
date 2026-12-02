@@ -2,6 +2,10 @@
   "functions": {
     "api/*.js": {
       "maxDuration": 60
+    },
+    "api/content-layer.js": {
+      "maxDuration": 60,
+      "includeFiles": "lab/standards.json"
     }
   }
 }
