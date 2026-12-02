@@ -12,3 +12,13 @@ assert.equal(retrieve(data.terminology,{domains:'Money movement'}).length,3);
 assert.equal(retrieve(data.components,{components:'Errors'}).length,1);
 assert.throws(()=>validateKnowledge({...data,components:[...data.components,data.components[0]]}));
 console.log('Content Layer checks passed');
+
+import {ground,validateResponse} from '../lab/intelligence.js';
+const grounded=ground(data,{components:'Errors'});
+assert.ok(grounded.some(r=>r.id==='COMP-003'));
+assert.ok(!grounded.some(r=>r.id==='A11Y-001'||r.id==='TRUST-002'||r.id==='GOV-001'));
+const example={output:'Review recovery.',findings:[{id:'COMP-003',evidence:'Error 500',explanation:'Technical error'}],citations:['COMP-003'],review:['Verify recovery path']};
+assert.equal(validateResponse(example,grounded,'evaluate','Error 500').citations[0].version,'1.0');
+assert.throws(()=>validateResponse({...example,citations:['UNKNOWN']},grounded,'evaluate','Error 500'));
+assert.throws(()=>validateResponse(example,grounded,'evaluate','Different input'));
+console.log('Grounding and citation checks passed');
