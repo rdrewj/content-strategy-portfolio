@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "dataset": "Content Layer demonstration standards",
   "disclaimer": "Fictional illustrative standards. Not Schwab policies, compliance advice, or verified regulatory requirements.",
   "updated": "2026-12-01",
@@ -32,7 +32,36 @@
         "links",
         "screen readers"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "C-004"
+      ],
+      "context": {
+        "components": [
+          "Links",
+          "Navigation"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      },
+      "check": {
+        "type": "phrase",
+        "terms": [
+          "click here",
+          "read more",
+          "learn more"
+        ],
+        "suggestion": "Links must describe the destination or action without relying solely on surrounding copy."
+      }
     },
     {
       "id": "LANG-001",
@@ -65,7 +94,35 @@
       "tags": [
         "plain language"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "*"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      },
+      "check": {
+        "type": "phrase",
+        "terms": [
+          "utilize",
+          "commence",
+          "facilitate",
+          "subsequent",
+          "executed"
+        ],
+        "suggestion": "Prefer familiar words over unnecessarily formal alternatives when meaning is unchanged."
+      }
     },
     {
       "id": "LANG-002",
@@ -93,7 +150,33 @@
       "tags": [
         "conciseness"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "*"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      },
+      "check": {
+        "type": "phrase",
+        "terms": [
+          "successfully",
+          "please note that",
+          "in order to"
+        ],
+        "suggestion": "Remove words that add length without helping the customer understand the next step."
+      }
     },
     {
       "id": "LANG-003",
@@ -119,7 +202,25 @@
       "tags": [
         "voice"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Notifications",
+          "Instructions"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "TERM-001",
@@ -146,7 +247,28 @@
         "financial services",
         "precision"
       ],
-      "review_cycle_days": 90
+      "review_cycle_days": 90,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "T-001",
+        "T-003"
+      ],
+      "context": {
+        "components": [
+          "Account balances",
+          "Transfers"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "TERM-002",
@@ -172,7 +294,28 @@
       "tags": [
         "consistency"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "T-002",
+        "C-003"
+      ],
+      "context": {
+        "components": [
+          "Activity",
+          "Confirmations"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "COMP-001",
@@ -199,7 +342,26 @@
       "tags": [
         "buttons"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "C-002"
+      ],
+      "context": {
+        "components": [
+          "Buttons"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "COMP-002",
@@ -226,7 +388,28 @@
         "confirmation",
         "accuracy"
       ],
-      "review_cycle_days": 120
+      "review_cycle_days": 120,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "T-002",
+        "C-003"
+      ],
+      "context": {
+        "components": [
+          "Confirmations",
+          "Notifications"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "COMP-003",
@@ -251,7 +434,26 @@
       "tags": [
         "errors"
       ],
-      "review_cycle_days": 120
+      "review_cycle_days": 120,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "C-001"
+      ],
+      "context": {
+        "components": [
+          "Errors"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "TRUST-001",
@@ -278,7 +480,24 @@
         "risk",
         "claims"
       ],
-      "review_cycle_days": 90
+      "review_cycle_days": 90,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "*"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "TRUST-002",
@@ -304,7 +523,25 @@
       "tags": [
         "disclosure"
       ],
-      "review_cycle_days": 90
+      "review_cycle_days": 90,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Promotions",
+          "Financial products"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "STRUCT-001",
@@ -331,7 +568,27 @@
         "headings",
         "information architecture"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "C-005"
+      ],
+      "context": {
+        "components": [
+          "Pages",
+          "Forms"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "STRUCT-002",
@@ -356,7 +613,26 @@
       "tags": [
         "forms"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [
+        "C-005"
+      ],
+      "context": {
+        "components": [
+          "Forms"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "A11Y-002",
@@ -382,7 +658,25 @@
       "tags": [
         "inclusive design"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Status indicators",
+          "Charts"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "A11Y-003",
@@ -408,7 +702,25 @@
       "tags": [
         "accessible names"
       ],
-      "review_cycle_days": 180
+      "review_cycle_days": 180,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Icons",
+          "Controls"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "GOV-001",
@@ -434,7 +746,24 @@
         "ownership",
         "metadata"
       ],
-      "review_cycle_days": 90
+      "review_cycle_days": 90,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Standards"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "GOV-002",
@@ -459,7 +788,24 @@
       "tags": [
         "provenance"
       ],
-      "review_cycle_days": 90
+      "review_cycle_days": 90,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Standards"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     },
     {
       "id": "GOV-003",
@@ -484,7 +830,213 @@
       "tags": [
         "versioning"
       ],
-      "review_cycle_days": 90
+      "review_cycle_days": 90,
+      "authority": {
+        "type": "illustrative editorial guidance",
+        "source": "Fictional brokerage demonstration",
+        "exceptions": []
+      },
+      "related_ids": [],
+      "context": {
+        "components": [
+          "Standards"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "release": "0.2",
+  "terminology": [
+    {
+      "id": "T-001",
+      "title": "Available to withdraw",
+      "definition": "Amount eligible for withdrawal under the fictional product's current account rules.",
+      "rule": "Use only when withdrawal eligibility is confirmed.",
+      "owner": "Product Content",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "TERM-001"
+      ],
+      "context": {
+        "components": [
+          "*"
+        ],
+        "domains": [
+          "Money movement",
+          "Account balances"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    },
+    {
+      "id": "T-002",
+      "title": "Transfer request",
+      "definition": "An instruction received but not necessarily completed.",
+      "rule": "Distinguish receipt from completion or settlement.",
+      "owner": "Product Content",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "COMP-002",
+        "TERM-002"
+      ],
+      "context": {
+        "components": [
+          "*"
+        ],
+        "domains": [
+          "Money movement"
+        ],
+        "intents": [
+          "Transfer funds"
+        ]
+      }
+    },
+    {
+      "id": "T-003",
+      "title": "Account balance",
+      "definition": "Recorded account value; not necessarily withdrawable cash.",
+      "rule": "Do not use as a synonym for available to withdraw.",
+      "owner": "Product Content",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "TERM-001"
+      ],
+      "context": {
+        "components": [
+          "*"
+        ],
+        "domains": [
+          "Account balances",
+          "Money movement"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "components": [
+    {
+      "id": "C-001",
+      "title": "Errors",
+      "rule": "Explain the problem and a verified recovery path.",
+      "owner": "Design Systems",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "COMP-003"
+      ],
+      "context": {
+        "components": [
+          "Errors"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    },
+    {
+      "id": "C-002",
+      "title": "Buttons",
+      "rule": "Describe the immediate action.",
+      "owner": "Design Systems",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "COMP-001"
+      ],
+      "context": {
+        "components": [
+          "Buttons"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    },
+    {
+      "id": "C-003",
+      "title": "Confirmations",
+      "rule": "State the verified outcome and next step.",
+      "owner": "Design Systems",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "COMP-002",
+        "TERM-002"
+      ],
+      "context": {
+        "components": [
+          "Confirmations"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    },
+    {
+      "id": "C-004",
+      "title": "Links",
+      "rule": "Describe the destination or action.",
+      "owner": "Design Systems",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "A11Y-001"
+      ],
+      "context": {
+        "components": [
+          "Links"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
+    },
+    {
+      "id": "C-005",
+      "title": "Forms",
+      "rule": "Group instructions with their fields.",
+      "owner": "Design Systems",
+      "status": "approved",
+      "version": "1.0",
+      "related_ids": [
+        "STRUCT-001",
+        "STRUCT-002"
+      ],
+      "context": {
+        "components": [
+          "Forms"
+        ],
+        "domains": [
+          "*"
+        ],
+        "intents": [
+          "*"
+        ]
+      }
     }
   ]
 }
