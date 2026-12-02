@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import {readFile} from 'node:fs/promises';
 import {Redis} from '@upstash/redis';
 import {Ratelimit} from '@upstash/ratelimit';
-import {getClientIp} from '../lib/security.js';
+import {isIP} from 'node:net';
 import {validateKnowledge} from '../lab/engine.js';
 import {ground,validateResponse} from '../lab/intelligence.js';
 export default async function handler(req,res){
@@ -23,8 +23,13 @@ export default async function handler(req,res){
     stage='rate-limit-setup';
     const perIp=new Ratelimit({redis,limiter:Ratelimit.fixedWindow(5,'1 d'),prefix:'content-layer-ip'});
     const global=new Ratelimit({redis,limiter:Ratelimit.fixedWindow(30,'1 d'),prefix:'content-layer-global'});
+    stage='client-ip';
+    const forwarded=req.headers?.['x-forwarded-for'];
+    const candidate=(Array.isArray(forwarded)?forwarded[0]:forwarded);
+    const first=typeof candidate==='string'?candidate.split(',')[0].trim():'';
+    const remote=req.socket?.remoteAddress;
+    const ip=isIP(first)?first:(typeof remote==='string'&&isIP(remote)?remote:'unknown');
     stage='rate-limit-ip';
-    const ip=getClientIp(req);
     const ipResult=await perIp.limit(ip);
     if(!ipResult.success)return res.status(429).json({error:'Daily demonstration limit reached.'});
     stage='rate-limit-global';
@@ -36,5 +41,5 @@ export default async function handler(req,res){
     stage='response-validation';
     const raw=response.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim().replace(/^\x60\x60\x60(?:json)?\s*/,'').replace(/\s*\x60\x60\x60$/,'');
     return res.status(200).json(validateResponse(JSON.parse(raw),knowledge,mode,input));
-  }catch(error){ console.error('Content Layer failure', {stage, type: error instanceof Error ? error.name : 'Unknown', status: Number.isInteger(error?.status) ? error.status : undefined}); return res.status(502).json({error:'AI analysis unavailable or returned unverifiable citations. Try again later.'});}
+  }catch(error){ console.error('Content Layer failure', {stage, type: error instanceof Error ? error.name : 'Unknown', status: Number.isInteger(error?.status) ? error.status : undefined, diagnostic: error?.cause?.code && /^[A-Z0-9_]{1,40}$/.test(error.cause.code) ? error.cause.code : /fetch failed/i.test(error?.message||'') ? 'fetch failed' : /invalid url/i.test(error?.message||'') ? 'invalid URL' : /is not a function/i.test(error?.message||'') ? 'unexpected method type' : /cannot read properties/i.test(error?.message||'') ? 'missing object property' : 'unclassified error'}); return res.status(502).json({error:'AI analysis unavailable or returned unverifiable citations. Try again later.'});}
 }
