@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateKnowledge,retrieve,evaluateText} from '../lab/engine.js';
+const data=validateKnowledge(JSON.parse(readFileSync(new URL('../lab/standards.json',import.meta.url),'utf8')));
+assert.equal(data.standards.length,18);
+assert.equal(retrieve(data.standards).length,16);
+assert.equal(evaluateText(data.standards,'Click here to successfully execute.').findings.length,2);
+assert.equal(evaluateText(data.standards,'Click here',{components:'Errors'}).findings.length,0);
+assert.equal(evaluateText(data.standards,'Click here',{components:'Links'}).findings[0].id,'A11Y-001');
+assert.equal(evaluateText(data.standards,'   ').eligible.length,0);
+assert.equal(retrieve(data.terminology,{domains:'Money movement'}).length,3);
+assert.equal(retrieve(data.components,{components:'Errors'}).length,1);
+assert.throws(()=>validateKnowledge({...data,components:[...data.components,data.components[0]]}));
+console.log('Content Layer checks passed');
