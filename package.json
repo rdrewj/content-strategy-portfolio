@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-site.mjs"
+    "check": "node scripts/check-site.mjs && node scripts/check-content-layer.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.122.0",
