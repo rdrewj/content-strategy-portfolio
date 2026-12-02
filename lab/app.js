@@ -2,7 +2,9 @@ import {applicable,evaluateText,validateKnowledge} from './engine.js';
 const $ = id => document.getElementById(id);
 const state = { standards: [], terminology: [], components: [], ready:false };
 const context=()=>({components:$('context-component').value,domains:$('context-domain').value,intents:$('context-intent').value});
-const invalidate=()=>{$('evaluation-output').hidden=true;$('evaluation-empty').hidden=false;$('evaluate-btn').disabled=!state.ready||!$('sample').value.trim();$('evaluation-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');};
+let aiRevision=0,aiBusy=false;
+const invalidateAI=()=>{aiRevision++;$('ai-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');$('ai-run').disabled=!state.ready||aiBusy||!$('ai-input').value.trim();$('ai-result').textContent='Ready for a new AI task.';};
+const invalidate=()=>{invalidateAI();$('evaluation-output').hidden=true;$('evaluation-empty').hidden=false;$('evaluate-btn').disabled=!state.ready||!$('sample').value.trim();$('evaluation-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');};
 const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const escapeRx = text => text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function setTab(tab) {
@@ -80,3 +82,17 @@ document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click
   console.error(error);
  }
 })();
+$('ai-input').addEventListener('input',invalidateAI);
+$('ai-mode').addEventListener('change',invalidateAI);
+$('ai-run').addEventListener('click',async()=>{
+ if(!state.ready||aiBusy||!$('ai-input').value.trim())return;
+ const revision=++aiRevision;aiBusy=true;$('ai-run').disabled=true;$('ai-result').textContent='Retrieving approved knowledge and running AI…';
+ try{
+  const response=await fetch('/api/content-layer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:$('ai-mode').value,input:$('ai-input').value,context:context()})});
+  const result=await response.json();
+  if(revision!==aiRevision)return;
+  if(!response.ok)throw Error(result.error||'AI unavailable');
+  $('ai-result').innerHTML='<h3>AI output</h3><p style="white-space:pre-wrap">'+escapeHtml(result.output)+'</p><h4>Findings</h4>'+result.findings.map(f=>'<div class="finding"><strong>'+escapeHtml(f.id)+'</strong><p>'+escapeHtml(f.evidence)+'</p><p>'+escapeHtml(f.explanation)+'</p></div>').join('')+'<h4>Cited knowledge</h4>'+result.citations.map(r=>'<div class="finding"><strong>'+escapeHtml(r.id+' · '+r.title+' · v'+r.version)+'</strong><p>'+escapeHtml(r.rule)+'</p></div>').join('')+'<h4>Human review required</h4>'+result.review.map(s=>'<p>'+escapeHtml(s)+'</p>').join('')+'<p>Experimental output; not compliance certification.</p>';
+ }catch(error){if(revision===aiRevision)$('ai-result').textContent=error.message;}
+ finally{aiBusy=false;$('ai-run').disabled=!state.ready||!$('ai-input').value.trim();}
+});
