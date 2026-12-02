@@ -2,7 +2,7 @@ import {applicable,evaluateText,validateKnowledge} from './engine.js';
 const $ = id => document.getElementById(id);
 const state = { standards: [], terminology: [], components: [], ready:false };
 const context=()=>({components:$('context-component').value,domains:$('context-domain').value,intents:$('context-intent').value});
-const invalidate=()=>{$('evaluation-output').hidden=true;$('evaluation-empty').hidden=false;$('evaluate-btn').disabled=!state.ready||!$('sample').value.trim();$('evaluation-context').textContent='Scenario: '+Object.values(context()).filter(Boolean).join(' / ')||'Any';};
+const invalidate=()=>{$('evaluation-output').hidden=true;$('evaluation-empty').hidden=false;$('evaluate-btn').disabled=!state.ready||!$('sample').value.trim();$('evaluation-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');};
 const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const escapeRx = text => text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function setTab(tab) {
@@ -40,7 +40,7 @@ function evaluate(){
   const opening='<p class="eyebrow">Findings / Deterministic checks</p><h3>'+ (findings.length ? findings.length+' potential issue'+(findings.length===1?'':'s') : 'No matches found')+'</h3><p class="summary-line">'+(eligible.length-findings.length)+' of '+eligible.length+' automated checks had no phrase matches. This does not certify the content as compliant or accessible.</p>';
   const markup=findings.map(f=>'<div class="finding"><div class="finding-top"><h4>'+escapeHtml(f.standard.title)+'</h4><span class="mono">'+escapeHtml(f.id)+'</span></div><p>Matched: '+f.matched.map(t=>'<code>'+escapeHtml(t)+'</code>').join(' ')+'</p><p>'+escapeHtml(f.suggestion)+'</p><p><strong>Grounding:</strong> '+escapeHtml(f.standard.rule)+'</p></div>').join('');
   const clear='<p class="good">No listed phrase patterns detected. Context, factual accuracy, component behavior, and policy still require human review.</p>';
-  $('evaluation-output').innerHTML=opening+(findings.length?markup:clear)+'<h4>Manual review ('+manual.length+')</h4>'+manual.map(s=>'<p><strong>'+escapeHtml(s.id)+'</strong> '+escapeHtml(s.rule)+'</p>').join('');
+  $('evaluation-output').innerHTML=opening+(findings.length?markup:eligible.length?clear:'<p>No automated checks apply to this scenario.</p>')+'<h4>Manual review ('+manual.length+')</h4>'+manual.map(s=>'<p><strong>'+escapeHtml(s.id)+'</strong> '+escapeHtml(s.rule)+'</p>').join('');
 }
 function renderGovernance(){
   const list=[...state.standards,...state.terminology,...state.components];
