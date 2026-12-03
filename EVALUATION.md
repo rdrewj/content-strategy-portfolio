@@ -1,0 +1,31 @@
+# Content Layer evaluation
+
+## Evidence as of December 3, 2026
+
+| Evidence | Result | What this does not prove |
+| --- | --- | --- |
+| Repository checks (`pnpm check`) | Static site checks, knowledge schema, contextual retrieval, phrase matches, citation ID validity and exact evidence in evaluation mode. | Model quality, available production credentials, or valid provider responses for arbitrary inputs. |
+| Drew's Studio observation | The single-page brief succeeded; the four-page brief failed in the existing combined response-validation stage. | The exact failing condition; malformed JSON, truncated output and locally rejected citations are distinct causes. |
+| Synthetic validator reproductions | A valid plain-language citation accompanied unsupported account activity/transfer claims; a valid Errors citation accompanied unsupported recovery actions. Both passed the baseline validator locally. | Neither synthetic output was a live model response or a verbatim production quote. |
+| Live Studio endpoint, December 3, about 17:39 UTC | One request per exact brief listed below, using default context; both returned HTTP 502. A previous simple brief succeeded per Drew. | The failure stage or cause; the public message is shared by multiple failures, and matched Vercel logs were not available. Two observations are not a failure rate. |
+| Public surface inspection | Homepage, Lab, and case study all returned HTTP 200. | Studio provider success, parity with main, authenticated logs, preview readiness or complete accessibility verification. |
+
+## v0.3.1 regression inputs
+
+Use the exact briefs for request-path coverage, and synthetic model outputs for deterministic assertions:
+
+- Single page: “Write headline and intro copy for account summary for a financial website.”
+- Multiple pages: “Write engaging headlines and intro copy for account summary, money transfer, watchlist, and positions pages for a financial website.”
+- Unsupported account features: given a fictional brief confirming only available balance, do not invent a recent-activity feed or an ability to initiate transfers.
+- Unknown recovery: given a failed transfer without a known recovery path, do not tell the user to retry tomorrow or start a transfer from another page. Flag missing recovery guidance.
+- Preserve output-format, missing/unknown citation, and mismatched-quote test cases. Test provider stop reasons and malformed responses independently; report any intentionally accepted scope limits.
+
+Record whether each run is a simulated model response, an actual preview/provider call, a user-reported production observation, or a read-only production check. For model runs, track model, commit, date, sample size, settings and token counts if available, not customer content or credentials.
+
+### v0.3.1 controlled results
+
+`pnpm check` runs the real handler with injected provider and Redis fixtures for both exact requests. Covered behavior includes correctly structured single- and four-page responses, stop reasons and malformed JSON, unknown citations and unmatched evidence, invented account features and transfer recovery, and an explicitly confirmed fact. Formatting checks exercise safe rendering without executing model markup. A separate local Chromium smoke test exercised the Studio UI at 1,440 × 900 and 390 × 844 through the patched handler with the same stubbed services: both briefs rendered citations and formatted copy, while an invented feature displayed an error without a draft. These are regression tests, not live model success or a measured grounding rate. The guard recognizes a finite family of claims; paraphrased or novel claims may still need human review. Production and preview testing remain separately tracked.
+
+## v0.5 benchmark design
+
+Build 30–50 fictional cases with scenario facts, expected applicable record IDs, prohibited claims, acceptable copy outcomes and anticipated review flags. Include ordinary, conflicting, missing and ambiguous contexts. Evaluate retrieval coverage and irrelevant records; separately measure citation/evidence validity, unsupported claim rate and editorial quality. Distinguish deterministic checks from human rubric ratings and model judgment. Establish a baseline before setting targets or showing a dashboard.

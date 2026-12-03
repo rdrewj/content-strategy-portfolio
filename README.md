@@ -1,100 +1,31 @@
-# content-strategy-portfolio
+# Drew Johnson portfolio and Content Layer
 
-Personal portfolio for **Drew Johnson** — UX content strategy and AI content
-architecture. Live at **[rdrewj.com](https://rdrewj.com)**.
+[rdrewj.com](https://www.rdrewj.com) is a static portfolio with a [Content Layer Lab](https://www.rdrewj.com/lab/), a fictional prototype of a governed enterprise content design system. Its library and deterministic evaluator work without AI; its optional Studio uses Claude with retrieved knowledge, citations and human review. CSX Audit and Copy Clinic are separate, retired prototypes whose APIs return HTTP 410 by default.
 
-The site pairs a static front end with a small set of serverless functions that
-power two interactive, AI-driven tools. The tools are retired prototypes. Their public AI endpoints return HTTP 410 by default, while the interfaces and code remain as portfolio artifacts.
+## Project record
 
-## Structure
+- [Roadmap](ROADMAP.md) · releases and exit criteria
+- [Architecture](ARCHITECTURE.md) · implemented data flows and dependencies
+- [Backlog](BACKLOG.md) · defects and technical debt
+- [Changelog](CHANGELOG.md) · completed repository releases
+- [Decisions](DECISIONS.md) · accepted choices and rationale
+- [Evaluation](EVALUATION.md) · fixtures, observations, methodology and limitations
+- [Design system](DESIGN-SYSTEM.md) · editorial visual foundations and conventions
 
-```
-.
-├── index.html              # Landing page (hero, the work, skills, contact)
-├── assets/
-│   └── site.css            # Shared design system (tokens, type, case-study components)
-├── case-studies/           # Long-form case studies with inline figures
-│   ├── answer-widgets.html
-│   ├── mckesson.html
-│   ├── talent-architecture.html
-│   ├── tools.html          # Case study on the AI tools below
-│   └── ux-writing-guide.html
-├── tools/                  # Interactive AI tools (front end, currently offline)
-│   ├── csx-audit.html      # Content/IA site audit
-│   └── copy-clinic.html    # Copy critique
-├── api/                    # Vercel serverless functions
-│   ├── crawl.js            # Crawls a site and builds a page/link graph
-│   ├── analyze.js          # Computes IA metrics + LLM analysis for the audit
-│   └── critique.js         # LLM-powered copy critique
-├── lib/                    # Shared server-side helpers
-│   └── security.js         # SSRF-safe fetch, CORS, and rate limiting
-├── Drew_Johnson-Resume.pdf
-├── CNAME                   # Custom domain (rdrewj.com)
-├── vercel.json             # Function config
-└── package.json
+## Development
+
+The primary surfaces are `index.html`, `case-studies/`, `lab/`, `assets/` and the archived `tools/`. Vercel serves static files and the serverless functions under `api/`. The deploy does not require a front-end bundler.
+
+Use Node.js 22 and pnpm 11, matching CI:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm audit --audit-level high
 ```
 
-## Tools
+Serve over local HTTP to exercise the static Lab and JSON loading. Use Vercel's local environment tooling or a deployment preview for end-to-end API work. Live Studio requires an authorized Anthropic and Upstash configuration; manage secrets through the hosting provider, never in the repository. Keep development data fictional. Log neither submitted content nor raw model output.
 
-Retired prototypes (documented in `case-studies/tools.html`) with their interfaces and code preserved for review:
+Inspect main and the live site before changing behavior. Submit focused branches and PRs with testing evidence and limitations; update the relevant project artifacts. Do not merge into main without Drew's explicit approval.
 
-- **CSX Audit** (`/tools/csx-audit`) — Crawls a URL, builds a link graph,
-  computes information-architecture metrics (orphaned pages, depth, dead ends,
-  category groupings), and layers on an AI analysis.
-- **Copy Clinic** (`/tools/copy-clinic`) — Submits copy for an AI-powered
-  critique.
-
-Both tools call the serverless functions in `api/`, which use the
-[Anthropic API](https://docs.anthropic.com/) for analysis and
-[Upstash Redis](https://upstash.com/) for rate limiting.
-
-## Tech stack
-
-- Static HTML/CSS/JS (no build step for the front end)
-- [Vercel](https://vercel.com/) serverless functions (`api/*.js`, ES modules)
-- [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) — AI analysis
-- [`@upstash/ratelimit`](https://www.npmjs.com/package/@upstash/ratelimit) +
-  [`@upstash/redis`](https://www.npmjs.com/package/@upstash/redis) — rate limiting
-- [`cheerio`](https://www.npmjs.com/package/cheerio) — HTML parsing for the crawler
-
-## Local development
-
-Install dependencies and run with the Vercel CLI so the API routes work:
-
-```bash
-npm install
-vercel dev
-```
-
-The static pages can also be opened directly in a browser, but the AI tools
-require the serverless functions (and the environment variables below) to run.
-
-### Environment variables
-
-| Variable | Purpose |
-| --- | --- |
-| `ANTHROPIC_API_KEY` | Anthropic API access for analysis and critique |
-| `UPSTASH_REDIS_REST_URL` | Upstash Redis endpoint for rate limiting |
-| `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis auth token |
-| `RATE_LIMIT_BYPASS_IP` | Optional. A single IP that bypasses rate limits (e.g. your own) |
-
-When the Upstash variables are not set, rate limiting falls back to a per-instance
-in-memory limiter rather than being disabled, so there is always a ceiling on
-usage. Configure Upstash in production for limits that are shared across instances.
-
-## Deployment
-
-Deployed on Vercel. `vercel.json` allows the `api/*` functions up to a
-60-second runtime. The production domain is configured via `CNAME`.
-
-
-## Privacy and indexing
-
-The portfolio intentionally remains excluded from search indexing through page-level
-`noindex, nofollow` directives and `robots.txt`. Google Analytics is disclosed on
-`privacy.html`.
-
-## Verification
-
-Run `pnpm check` to validate internal links, required page metadata, heading structure,
-and the retired API guard. GitHub Actions runs the same checks on pull requests.
+The portfolio is intentionally excluded from search indexing through page-level directives and `robots.txt`. See [privacy](https://www.rdrewj.com/privacy.html) for analytics disclosure.
