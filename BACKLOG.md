@@ -4,7 +4,7 @@ Keep items here until verified or explicitly deferred. The [roadmap](ROADMAP.md)
 
 | ID | Priority / target | Issue and acceptance |
 | --- | --- | --- |
-| CL-01 | High · v0.3.1 | Both exact Studio test briefs returned HTTP 502 in a December 3 live spot check. The prior combined parse/validation error obscures the exact condition. Capture safe stop/parse/schema/citation classifications without content or secrets. Reproduce the relevant failure with the original four-page brief if authorized logs or a controlled model run allow. Do not equate a plausible cause with diagnosis. |
+| CL-01 | High · v0.3.1 | Both generation briefs returned HTTP 502 on December 3 before and after #81. Baseline logs located the failure at combined validation; post-merge logs identified finding evidence validation. Separate generation and evaluation response contracts and verify both briefs against a live provider before closing this defect. |
 | CL-02 | High · v0.3.1 | Use provider-structured output where supported, retaining local citation and evidence validation. For malformed or incomplete output, give a scoped next step without unbounded retries or extra spending. Exercise single- and multi-page briefs. |
 | CL-03 | High · v0.3.1 | Product facts are asserted without brief evidence. Test both unsupported affordances and recovery instructions. Omit unsupported claims or flag them without displaying them as reliable product copy. Record residual limitations. |
 | CL-04 | Medium · v0.3.1 | Escaped text currently shows literal Markdown markers. Verify readable visual formatting without allowing model-supplied HTML or compromising exact input evidence used in evaluation mode. |

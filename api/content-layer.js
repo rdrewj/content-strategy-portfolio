@@ -5,7 +5,7 @@ import {Ratelimit} from '@upstash/ratelimit';
 import {isIP} from 'node:net';
 import {validateKnowledge} from '../lab/engine.js';
 import {ground,validateResponse} from '../lab/intelligence.js';
-import {parseStudioResponse,responseFormat,StudioError,studioInstructions} from '../lab/studio-response.js';
+import {parseStudioResponse,responseFormats,StudioError,studioInstructions} from '../lab/studio-response.js';
 function createRateLimiters(url,token){
   const redis=new Redis({url,token});
   return {
@@ -48,7 +48,7 @@ export function createStudioHandler({
       if(!globalResult.success)return res.status(429).json({error:'Daily demonstration limit reached.'});
       stage='provider';
       const client=createClient(env.ANTHROPIC_API_KEY);
-      const response=await client.messages.create({model:'claude-sonnet-4-6',max_tokens:1400,system:studioInstructions,output_config:{format:responseFormat},messages:[{role:'user',content:JSON.stringify({mode,input,context,knowledge})}]});
+      const response=await client.messages.create({model:'claude-sonnet-4-6',max_tokens:1400,system:studioInstructions[mode],output_config:{format:responseFormats[mode]},messages:[{role:'user',content:JSON.stringify({mode,input,context,knowledge})}]});
       stage='response-parse';
       const parsed=parseStudioResponse(response);
       stage='response-validation';

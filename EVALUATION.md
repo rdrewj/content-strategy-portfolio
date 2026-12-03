@@ -26,6 +26,12 @@ Record whether each run is a simulated model response, an actual preview/provide
 
 `pnpm check` runs the real handler with injected provider and Redis fixtures for both exact requests. Covered behavior includes correctly structured single- and four-page responses, stop reasons and malformed JSON, unknown citations and unmatched evidence, invented account features and transfer recovery, and an explicitly confirmed fact. Formatting checks exercise safe rendering without executing model markup. A separate local Chromium smoke test exercised the Studio UI at 1,440 × 900 and 390 × 844 through the patched handler with the same stubbed services: both briefs rendered citations and formatted copy, while an invented feature displayed an error without a draft. These are regression tests, not live model success or a measured grounding rate. The guard recognizes a finite family of claims; paraphrased or novel claims may still need human review. Production and preview testing remain separately tracked.
 
+## v0.3.1 production verification and follow-up
+
+On December 3, 2026, the Vercel production alias was confirmed on main commit `d51deac` (merged #81). Matched runtime events from the older deployment placed both baseline failures in its combined response-validation stage without a more specific cause. One new live call per exact prompt on the #81 deployment returned HTTP 502 with `finding_evidence_invalid`. This pins the new failures to local validation of findings, not JSON parsing. The logs intentionally do not record which assertion or content failed, and the exact pre-patch condition remains unknown.
+
+Generation should not depend on evaluation findings. The follow-up omits findings from the generation response schema, preserves them for evaluation with strict citation and exact evidence checks, and keeps an empty findings list in the generation API response for compatibility. Re-run the exact prompts against a live provider before marking the generation failure resolved.
+
 ## v0.5 benchmark design
 
 Build 30–50 fictional cases with scenario facts, expected applicable record IDs, prohibited claims, acceptable copy outcomes and anticipated review flags. Include ordinary, conflicting, missing and ambiguous contexts. Evaluate retrieval coverage and irrelevant records; separately measure citation/evidence validity, unsupported claim rate and editorial quality. Distinguish deterministic checks from human rubric ratings and model judgment. Establish a baseline before setting targets or showing a dashboard.
