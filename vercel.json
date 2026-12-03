@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "fix/studio-reliability-review": false
+    }
+  },
   "functions": {
     "api/*.js": {
       "maxDuration": 60,
