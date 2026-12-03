@@ -38,6 +38,10 @@ The December 3 deployment of `f8c23ea` moved both original prompts past evaluati
 
 Controlled coverage now exercises three approved starting points after a simulated unconfirmed claim: the default transfer brief returns only the failure and flags unknown recovery separately; the single-page and four-page examples provide neutral drafts and checked citations. Conflicting context, unknown prompts, invalid model citations and outdated guidance do not qualify. This is not an open-ended product-fact extractor or a live model result for the follow-up.
 
+## Plain-language drafting review
+
+Production #83 returned vetted drafts for the default transfer example and four-page brief. The single-page brief still failed citation validation, and exact-example fallbacks did not address ordinary briefs. The follow-up tests unfamiliar scenarios and a transfer paraphrase, preserves a useful draft with concrete review notes, and handles valid, partial and missing citations without inventing provenance. Strict evaluation evidence is tested separately. These controlled fixtures do not establish live model quality or a pass rate.
+
 ## v0.5 benchmark design
 
 Build 30–50 fictional cases with scenario facts, expected applicable record IDs, prohibited claims, acceptable copy outcomes and anticipated review flags. Include ordinary, conflicting, missing and ambiguous contexts. Evaluate retrieval coverage and irrelevant records; separately measure citation/evidence validity, unsupported claim rate and editorial quality. Distinguish deterministic checks from human rubric ratings and model judgment. Establish a baseline before setting targets or showing a dashboard.
