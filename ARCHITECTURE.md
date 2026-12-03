@@ -1,6 +1,6 @@
 # Portfolio and Content Layer architecture
 
-This describes the baseline at `8c2f5ce` and separates proposed v0.3.1 changes below. Future systems are in the [roadmap](ROADMAP.md).
+This describes the baseline at `8c2f5ce`, the deployed v0.3.1 patch, and the proposed follow-up. Future systems are in the [roadmap](ROADMAP.md).
 
 ## Surfaces and data flows
 
@@ -22,9 +22,9 @@ This describes the baseline at `8c2f5ce` and separates proposed v0.3.1 changes b
 
 The request path does not require proprietary or customer data. Do not put secrets or real customer data in fixtures, docs or logs. Do not conflate repository configuration with Vercel runtime access: deployed credentials, matched historical request logs, provider acceptance of a new schema and billing details were not established by source review.
 
-## v0.3.1 review branch
+## v0.3.1 deployed patch and follow-up
 
-The Studio requests Claude’s [structured JSON format](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and separates provider, stop reason, JSON parsing, and local validation failures. Logs carry a stage and bounded diagnostic code, not brief text or raw responses. Local limits, citations, and exact evidence checks remain in place. A finite product-claim check rejects common unsupported actions, promises, and recovery instructions; an explicit review notice covers the residual risk. The browser escapes model text before formatting a limited set of presentational Markdown. There are no new provider calls, auto-retries, dependencies, or production configuration changes. The review branch is not a verified production fix.
+The Studio requests Claude’s [structured JSON format](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and separates provider, stop reason, JSON parsing, and local validation failures. Logs carry a stage and bounded diagnostic code, not brief text or raw responses. Local limits, citations, and exact evidence checks remain in place. A finite product-claim check rejects common unsupported actions, promises, and recovery instructions; an explicit review notice covers the residual risk. The browser escapes model text before formatting a limited set of presentational Markdown. There are no new provider calls, auto-retries, dependencies, or production configuration changes. Production post-merge spot checks confirmed this release is live but identified a remaining generation failure: the common contract applies evaluation-finding requirements to drafting. The follow-up separates the provider response formats by mode. Generate returns draft text, cited standards, and review notes; evaluate also returns findings backed by exact input evidence. Local citation and product-claim checks persist. The UI response still includes an empty findings list for drafts.
 
 ## Quality and release
 
