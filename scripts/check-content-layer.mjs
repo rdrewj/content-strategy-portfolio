@@ -22,3 +22,79 @@ assert.equal(validateResponse(example,grounded,'evaluate','Error 500').citations
 assert.throws(()=>validateResponse({...example,citations:['UNKNOWN']},grounded,'evaluate','Error 500'));
 assert.throws(()=>validateResponse(example,grounded,'evaluate','Different input'));
 console.log('Grounding and citation checks passed');
+
+import {createStudioHandler} from '../api/content-layer.js';
+import {renderStudioCopy} from '../lab/studio-render.js';
+const simple='Write headline and intro copy for account summary for a financial website.';
+const complex='Write engaging headlines and intro copy for account summary, money transfer, watchlist, and positions pages for a financial website.';
+const responseFor=(content,stop_reason='end_turn')=>({stop_reason,content:[{type:'text',text:typeof content==='string'?content:JSON.stringify(content)}]});
+const draft=output=>({output,findings:[],citations:['LANG-001'],review:[]});
+const basic=draft('Account summary\nA snapshot of your account.');
+const four=draft('**Account summary**\nA snapshot of your account.\n\n**Money transfer**\nAbout money transfers.\n\n**Watchlist**\nA closer look at your watchlist.\n\n**Positions**\nAn overview of your positions.');
+const fakeEnv={ENABLE_CONTENT_LAYER_AI:'true',ANTHROPIC_API_KEY:'stub-key',UPSTASH_REDIS_REST_URL:'https://example.invalid',UPSTASH_REDIS_REST_TOKEN:'stub-token'};
+async function callStudio({input=simple,mode='generate',provider=basic,ip=true,global=true,context={}}={}){
+  const logs=[], trace=[];
+  const handler=createStudioHandler({
+    env:fakeEnv,
+    createLimits:()=>({perIp:{limit:()=>{trace.push('ip');return {success:ip};}},global:{limit:()=>{trace.push('global');return {success:global};}}}),
+    createClient:()=>({messages:{create:async request=>{
+      trace.push('provider');
+      const payload=JSON.parse(request.messages[0].content);
+      assert.equal(payload.input,input);
+      assert.equal(request.model,'claude-sonnet-4-6');
+      assert.equal(request.max_tokens,1400);
+      assert.equal(request.output_config.format.type,'json_schema');
+      assert.equal(request.output_config.format.schema.additionalProperties,false);
+      assert.ok(payload.knowledge.some(r=>r.id==='LANG-001'));
+      if(provider instanceof Error)throw provider;
+      return provider.stop_reason?provider:responseFor(provider);
+    }}}),
+    logger:{error:(_,value)=>logs.push(value)}
+  });
+  const out={trace,logs};
+  const res={setHeader(){},status(code){out.status=code;return this;},json(data){out.data=data;}};
+  await handler({method:'POST',body:{mode,input,context},headers:{}},res);
+  return out;
+}
+for(const [input,provider] of [[simple,basic],[complex,four]]){
+  const out=await callStudio({input,provider});
+  assert.equal(out.status,200);
+  assert.deepEqual(out.trace,['ip','global','provider']);
+  assert.equal(out.data.output,provider.output);
+  assert.equal(out.data.citations[0].id,'LANG-001');
+  assert.match(out.data.review.at(-1),/Verify product capabilities/);
+}
+assert.match(renderStudioCopy(four.output),/<strong>Watchlist<\/strong>/);
+assert.equal(renderStudioCopy('## Example\n\n- **Draft**\n- <img src=x onerror=alert(1)>'),'<h4>Example</h4><ul><li><strong>Draft</strong></li><li>&lt;img src=x onerror=alert(1)&gt;</li></ul>');
+
+const failures=[
+  [{input:complex,provider:responseFor('{"output":','max_tokens')},422,'response-parse','output_truncated'],
+  [{provider:responseFor('{"output":')},502,'response-parse','output_parse_failed'],
+  [{provider:responseFor('','refusal')},422,'response-parse','provider_refusal'],
+  [{provider:responseFor('', 'stop_sequence')},502,'response-parse','output_incomplete'],
+  [{provider:{output:'Hi'}},502,'response-validation','output_shape_invalid'],
+  [{provider:{...basic,citations:[]}},502,'response-validation','citation_invalid'],
+  [{provider:{...basic,citations:['UNKNOWN']}},502,'response-validation','citation_invalid'],
+  [{mode:'evaluate',provider:{...basic,findings:[{id:'LANG-001',evidence:'Not in input',explanation:'Unsupported evidence'}]}},502,'response-validation','finding_evidence_invalid'],
+  [{provider:draft('Account summary\nView recent activity and start a transfer.')},422,'response-validation','product_fact_unverified'],
+  [{input:'The transfer failed. The recovery path is unknown.',provider:draft('Your transfer failed. Try again tomorrow or start another transfer.')},422,'response-validation','product_fact_unverified'],
+  [{provider:Object.assign(Error('secret-input and fake-key'),{status:429})},502,'provider','upstream_failure']
+];
+for(const [options,status,stage,code] of failures){
+  const result=await callStudio(options);
+  assert.equal(result.status,status,code);
+  assert.equal(result.logs[0].stage,stage,code);
+  assert.equal(result.logs[0].code,code);
+  assert.equal(result.data.output,undefined);
+  assert.doesNotMatch(JSON.stringify(result),/secret-input|fake-key|stub-key|stub-token/);
+}
+const provided=await callStudio({input:simple+'\nConfirmed product fact: You can start a transfer.',provider:draft('Account summary\nYou can start a transfer.')});
+assert.equal(provided.status,200);
+assert.equal((await callStudio({input:simple+'\nConfirmed product fact: You can start a transfer.',provider:draft('You can schedule a transfer.')})).status,422);
+const ipLimit=await callStudio({ip:false});
+assert.equal(ipLimit.status,429);
+assert.deepEqual(ipLimit.trace,['ip']);
+const globalLimit=await callStudio({global:false});
+assert.equal(globalLimit.status,429);
+assert.deepEqual(globalLimit.trace,['ip','global']);
+console.log('Studio API regression checks passed (synthetic provider responses; no live model calls)');

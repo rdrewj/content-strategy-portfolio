@@ -1,0 +1,31 @@
+# Portfolio design system
+
+This is the baseline inventory and acceptance checklist for v0.4, not a claim that the Lab has been refactored. The living browser reference is a v0.4 deliverable.
+
+## Existing foundations
+
+Use the portfolio homepage and case-study editorial layer as the visual source of truth, especially `assets/editorial.css` applied on top of `assets/site.css`.
+
+| Foundation | Current editorial baseline | v0.4 action |
+| --- | --- | --- |
+| Surfaces | Paper `#fafaf7`, inset paper `#f0f2ef` | Name roles by use; use the same canvas and surface tokens in Lab. |
+| Text | Ink `#202830`, muted ink `#58616a` | Ensure muted/supporting text meets contrast in each component. |
+| Accents | Blue `#245a75`, blue soft `#eaf0f2`, highlight `#e8d789` | Do not reuse editorial emphasis as error/success state; define separately labeled statuses. |
+| Type | Georgia display and DM Sans body | Put display, body, label and technical metadata on a shared scale. Lab display currently inherits DM Sans. |
+| Border and space | Rule `#d3dadc`; header/footer/content have different useful measures | Share a border system and spacing scale; use named reading widths and flexible application widths. |
+| Interaction | Editorial links and visible focus; Lab uses separate rust focus and button styles | Share focus behavior with appropriate treatment for links, buttons, input, select, textarea and summary. |
+
+## Initial inventory
+
+Homepage uses shared site CSS, a homepage layer and editorial overrides. Case studies mostly share editorial styles, with separate artwork/layout styles where needed. The Lab loads its own stylesheet with a warm palette, rust accent and different header/footer markup. Include privacy and archived tools in the inventory, without re-enabling historical tools. Lab-specific view switcher, context controls, result grids, and standards metadata should keep their functional organization.
+
+## Initial audit findings
+
+At 1,363 px in the live browser, the homepage display headline used Georgia on `#fafaf7`; the Lab used DM Sans on `#f4f1ea`. The Lab control border `#bfb7a9` on `#fffdf9` is only about 2:1. A distinct interactive-border token should reach 3:1 where that boundary is needed to identify the control. The Lab view switcher currently uses page-state semantics for same-page panels; define selected state and keyboard behavior together. Respect reduced motion for Lab scrolling. Retain the application’s context controls and result layouts; do not force them into the editorial reading width.
+
+## Acceptance checks
+
+- Compare representative pages at mobile and desktop widths, including Lab knowledge filters, evaluation, Studio result states and governance.
+- Keep navigation, footer, button, link, card and form treatments consistent. Include default, hover, focus, disabled, loading, error, empty and success examples where relevant.
+- Check keyboard order and visible focus, semantic labels, status announcements, contrast, no unintended horizontal overflow, readable reflow and no dependence on color alone.
+- Keep the browser reference and this file aligned with shipped code. Record verification width, surface and known exceptions.
