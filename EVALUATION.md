@@ -32,6 +32,12 @@ On December 3, 2026, the Vercel production alias was confirmed on main commit `d
 
 Generation should not depend on evaluation findings. The follow-up omits findings from the generation response schema, preserves them for evaluation with strict citation and exact evidence checks, and keeps an empty findings list in the generation API response for compatibility. Re-run the exact prompts against a live provider before marking the generation failure resolved.
 
+## Production after #82 and follow-up checks
+
+The December 3 deployment of `f8c23ea` moved both original prompts past evaluation-finding validation; both then returned HTTP 422 at the product-fact check. The Lab’s default transfer-error brief (transfer could not be completed, unknown recovery path) surfaced the same guard. The rejected wording was not logged.
+
+Controlled coverage now exercises three approved starting points after a simulated unconfirmed claim: the default transfer brief returns only the failure and flags unknown recovery separately; the single-page and four-page examples provide neutral drafts and checked citations. Conflicting context, unknown prompts, invalid model citations and outdated guidance do not qualify. This is not an open-ended product-fact extractor or a live model result for the follow-up.
+
 ## v0.5 benchmark design
 
 Build 30–50 fictional cases with scenario facts, expected applicable record IDs, prohibited claims, acceptable copy outcomes and anticipated review flags. Include ordinary, conflicting, missing and ambiguous contexts. Evaluate retrieval coverage and irrelevant records; separately measure citation/evidence validity, unsupported claim rate and editorial quality. Distinguish deterministic checks from human rubric ratings and model judgment. Establish a baseline before setting targets or showing a dashboard.

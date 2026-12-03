@@ -5,6 +5,7 @@ import {Ratelimit} from '@upstash/ratelimit';
 import {isIP} from 'node:net';
 import {validateKnowledge} from '../lab/engine.js';
 import {ground,validateResponse} from '../lab/intelligence.js';
+import {selectVettedDraft} from '../lab/studio-fallback.js';
 import {parseStudioResponse,responseFormats,StudioError,studioInstructions} from '../lab/studio-response.js';
 function createRateLimiters(url,token){
   const redis=new Redis({url,token});
@@ -52,7 +53,21 @@ export function createStudioHandler({
       stage='response-parse';
       const parsed=parseStudioResponse(response);
       stage='response-validation';
-      return res.status(200).json(validateResponse(parsed,knowledge,mode,input));
+      let result;
+      try{
+        result=validateResponse(parsed,knowledge,mode,input);
+      }catch(error){
+        if(mode!=='generate'||!(error instanceof StudioError)||error.code!=='product_fact_unverified')throw error;
+        const draft=selectVettedDraft(input,context,knowledge);
+        if(!draft)throw error;
+        result={
+          ...validateResponse(draft,knowledge,mode,input),
+          source:'vetted_fallback',
+          notice:'The AI draft included an unconfirmed product detail. This neutral draft uses only information in your brief.'
+        };
+        logger.warn?.('Content Layer used vetted fallback',{stage,code:error.code});
+      }
+      return res.status(200).json(result);
     }catch(error){
       const expected=error instanceof StudioError;
       const status=Number.isInteger(error?.status)&&error.status>=400&&error.status<=599?error.status:undefined;
