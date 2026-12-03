@@ -8,16 +8,18 @@ const invalidateAI=()=>{aiRevision++;$('ai-context').textContent='Scenario: '+(O
 const invalidate=()=>{invalidateAI();$('evaluation-output').hidden=true;$('evaluation-empty').hidden=false;$('evaluate-btn').disabled=!state.ready||!$('sample').value.trim();$('evaluation-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');};
 const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const escapeRx = text => text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function setTab(tab) {
-  document.querySelectorAll('[data-tab]').forEach(button => {
-    if (button.classList.contains('tab')) {
-      if (button.dataset.tab === tab) button.setAttribute('aria-current','page');
-      else button.removeAttribute('aria-current');
-    }
-  });
-  document.querySelectorAll('.view').forEach(view => { view.hidden = view.id !== tab; });
+const viewButtons = document.querySelectorAll('.tabs button');
+function showView(panelId) {
+  for (const button of viewButtons) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const selected = panel.id === panelId;
+    button.setAttribute('aria-pressed', String(selected));
+    panel.hidden = !selected;
+  }
 }
-document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => setTab(button.dataset.tab)));
+for (const button of viewButtons) {
+  button.addEventListener('click', () => showView(button.getAttribute('aria-controls')));
+}
 function card(standard) {
   const details = [
     ['Owner',standard.owner],['Version',standard.version],['Evaluation',standard.evaluation],
