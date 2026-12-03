@@ -13,6 +13,13 @@ function createRateLimiters(url,token){
     global:new Ratelimit({redis,limiter:Ratelimit.fixedWindow(30,'1 d'),prefix:'content-layer-global'})
   };
 }
+async function reserve(limiter,key){
+  const result=await limiter.limit(key);
+  if(result?.reason==='timeout'||typeof result?.success!=='boolean'){
+    throw new StudioError('limiter_unavailable',503,'The daily limit could not be checked. Try again later.');
+  }
+  return result.success;
+}
 export function createStudioHandler({
   env=process.env,
   createLimits=createRateLimiters,
@@ -33,6 +40,9 @@ export function createStudioHandler({
       for(const [k,v] of Object.entries(context))if(!['components','domains','intents'].includes(k)||typeof v!=='string'||(v&&!records.some(r=>r.context[k].includes(v))))return res.status(400).json({error:'Invalid scenario context'});
       const knowledge=retrieveKnowledge(data,context);
       if(!knowledge.length&&mode==='evaluate')return res.status(422).json({error:'No approved knowledge applies.'});
+      stage='provider-setup';
+      const client=createClient(env.ANTHROPIC_API_KEY);
+      const request={model:'claude-sonnet-4-6',max_tokens:1400,system:studioInstructions[mode],output_config:{format:responseFormats[mode]},messages:[{role:'user',content:JSON.stringify({mode,input,context,knowledge})}]};
       stage='rate-limit';
       const {perIp,global}=createLimits(env.UPSTASH_REDIS_REST_URL,env.UPSTASH_REDIS_REST_TOKEN);
       stage='client-ip';
@@ -42,14 +52,11 @@ export function createStudioHandler({
       const remote=req.socket?.remoteAddress;
       const ip=isIP(first)?first:(typeof remote==='string'&&isIP(remote)?remote:'unknown');
       stage='rate-limit-ip';
-      const ipResult=await perIp.limit(ip);
-      if(!ipResult.success)return res.status(429).json({error:'Daily demonstration limit reached.'});
+      if(!await reserve(perIp,ip))return res.status(429).json({error:'Daily demonstration limit reached.'});
       stage='rate-limit-global';
-      const globalResult=await global.limit('all');
-      if(!globalResult.success)return res.status(429).json({error:'Daily demonstration limit reached.'});
+      if(!await reserve(global,'all'))return res.status(429).json({error:'Daily demonstration limit reached.'});
       stage='provider';
-      const client=createClient(env.ANTHROPIC_API_KEY);
-      const response=await client.messages.create({model:'claude-sonnet-4-6',max_tokens:1400,system:studioInstructions[mode],output_config:{format:responseFormats[mode]},messages:[{role:'user',content:JSON.stringify({mode,input,context,knowledge})}]});
+      const response=await client.messages.create(request);
       stage='response-parse';
       const parsed=parseStudioResponse(response);
       stage='response-validation';
