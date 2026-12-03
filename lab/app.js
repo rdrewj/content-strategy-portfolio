@@ -84,7 +84,10 @@ document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click
  }
 })();
 $('ai-input').addEventListener('input',invalidateAI);
-$('ai-mode').addEventListener('change',invalidateAI);
+$('ai-mode').addEventListener('change',()=>{
+ $('ai-run').textContent=$('ai-mode').value==='evaluate'?'Evaluate copy':'Generate draft';
+ invalidateAI();
+});
 $('ai-run').addEventListener('click',async()=>{
  if(!state.ready||aiBusy||!$('ai-input').value.trim())return;
  const revision=++aiRevision;aiBusy=true;$('ai-run').disabled=true;$('ai-result').textContent='Retrieving approved knowledge and running AI…';
@@ -93,7 +96,10 @@ $('ai-run').addEventListener('click',async()=>{
   const result=await response.json().catch(()=>{throw Error('The Studio returned an unreadable response. Try again later.');});
   if(revision!==aiRevision)return;
   if(!response.ok)throw Error(result.error||'AI unavailable');
-  $('ai-result').innerHTML='<h3>AI output</h3>'+renderStudioCopy(result.output)+'<h4>Findings</h4>'+result.findings.map(f=>'<div class="finding"><strong>'+escapeHtml(f.id)+'</strong><p>'+escapeHtml(f.evidence)+'</p><p>'+escapeHtml(f.explanation)+'</p></div>').join('')+'<h4>Cited knowledge</h4>'+result.citations.map(r=>'<div class="finding"><strong>'+escapeHtml(r.id+' · '+r.title+' · v'+r.version)+'</strong><p>'+escapeHtml(r.rule)+'</p></div>').join('')+'<h4>Human review required</h4>'+result.review.map(renderStudioCopy).join('')+'<p>Experimental output; not compliance certification.</p>';
+  const fallback=result.source==='vetted_fallback';
+  const resultHeading=fallback?'Starting-point draft':'AI output';
+  const notice=fallback&&typeof result.notice==='string'&&result.notice.trim()?'<p>'+escapeHtml(result.notice)+'</p>':'';
+  $('ai-result').innerHTML='<h3>'+resultHeading+'</h3>'+notice+renderStudioCopy(result.output)+'<h4>Findings</h4>'+result.findings.map(f=>'<div class="finding"><strong>'+escapeHtml(f.id)+'</strong><p>'+escapeHtml(f.evidence)+'</p><p>'+escapeHtml(f.explanation)+'</p></div>').join('')+'<h4>Cited knowledge</h4>'+result.citations.map(r=>'<div class="finding"><strong>'+escapeHtml(r.id+' · '+r.title+' · v'+r.version)+'</strong><p>'+escapeHtml(r.rule)+'</p></div>').join('')+'<h4>Human review required</h4>'+result.review.map(renderStudioCopy).join('')+'<p>Experimental output; not compliance certification.</p>';
  }catch(error){if(revision===aiRevision)$('ai-result').textContent=error.message;}
  finally{aiBusy=false;$('ai-run').disabled=!state.ready||!$('ai-input').value.trim();}
 });
