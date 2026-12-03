@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const state = { standards: [], terminology: [], components: [], ready:false };
 const context=()=>({components:$('context-component').value,domains:$('context-domain').value,intents:$('context-intent').value});
 let aiRevision=0,aiBusy=false;
-const invalidateAI=()=>{aiRevision++;$('ai-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');$('ai-run').disabled=!state.ready||aiBusy||!$('ai-input').value.trim();$('ai-result').textContent='Ready for a new AI task.';};
+const invalidateAI=()=>{aiRevision++;$('ai-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');$('ai-run').disabled=!state.ready||aiBusy||!$('ai-input').value.trim();$('ai-result').textContent='Ready when you are.';};
 const invalidate=()=>{invalidateAI();$('evaluation-output').hidden=true;$('evaluation-empty').hidden=false;$('evaluate-btn').disabled=!state.ready||!$('sample').value.trim();$('evaluation-context').textContent='Scenario: '+(Object.values(context()).filter(Boolean).join(' / ')||'Any context');};
 const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const escapeRx = text => text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -90,16 +90,19 @@ $('ai-mode').addEventListener('change',()=>{
 });
 $('ai-run').addEventListener('click',async()=>{
  if(!state.ready||aiBusy||!$('ai-input').value.trim())return;
- const revision=++aiRevision;aiBusy=true;$('ai-run').disabled=true;$('ai-result').textContent='Retrieving approved knowledge and running AI…';
+ const mode=$('ai-mode').value;
+ const revision=++aiRevision;aiBusy=true;$('ai-run').disabled=true;$('ai-result').textContent=mode==='evaluate'?'Evaluating your copy…':'Preparing your draft…';
  try{
-  const response=await fetch('/api/content-layer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:$('ai-mode').value,input:$('ai-input').value,context:context()})});
+  const response=await fetch('/api/content-layer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,input:$('ai-input').value,context:context()})});
   const result=await response.json().catch(()=>{throw Error('The Studio returned an unreadable response. Try again later.');});
   if(revision!==aiRevision)return;
   if(!response.ok)throw Error(result.error||'AI unavailable');
-  const fallback=result.source==='vetted_fallback';
-  const resultHeading=fallback?'Starting-point draft':'AI output';
-  const notice=fallback&&typeof result.notice==='string'&&result.notice.trim()?'<p>'+escapeHtml(result.notice)+'</p>':'';
-  $('ai-result').innerHTML='<h3>'+resultHeading+'</h3>'+notice+renderStudioCopy(result.output)+'<h4>Findings</h4>'+result.findings.map(f=>'<div class="finding"><strong>'+escapeHtml(f.id)+'</strong><p>'+escapeHtml(f.evidence)+'</p><p>'+escapeHtml(f.explanation)+'</p></div>').join('')+'<h4>Cited knowledge</h4>'+result.citations.map(r=>'<div class="finding"><strong>'+escapeHtml(r.id+' · '+r.title+' · v'+r.version)+'</strong><p>'+escapeHtml(r.rule)+'</p></div>').join('')+'<h4>Human review required</h4>'+result.review.map(renderStudioCopy).join('')+'<p>Experimental output; not compliance certification.</p>';
+  const draft=mode==='generate';
+  const warning=draft&&typeof result.factWarning==='string'&&result.factWarning.trim()?'<p><strong>Check product details.</strong> '+escapeHtml(result.factWarning)+'</p>':'';
+  const findings=!draft&&result.findings.length?'<h4>Findings</h4>'+result.findings.map(f=>'<div class="finding"><strong>'+escapeHtml(f.id)+'</strong><p>'+escapeHtml(f.evidence)+'</p><p>'+escapeHtml(f.explanation)+'</p></div>').join(''):'';
+  const citations=result.citations.length?'<h4>Cited guidance</h4>'+result.citations.map(r=>'<div class="finding"><strong>'+escapeHtml(r.id+' · '+r.title+' · v'+r.version)+'</strong><p>'+escapeHtml(r.rule)+'</p></div>').join(''):'';
+  const review=result.review.length?'<h4>Things to check</h4>'+result.review.map(renderStudioCopy).join(''):'';
+  $('ai-result').innerHTML='<h3>'+(draft?'Draft':'Evaluation')+'</h3>'+warning+renderStudioCopy(result.output)+findings+citations+review+(draft?'':'<p>Experimental evaluation; not compliance certification.</p>');
  }catch(error){if(revision===aiRevision)$('ai-result').textContent=error.message;}
  finally{aiBusy=false;$('ai-run').disabled=!state.ready||!$('ai-input').value.trim();}
 });

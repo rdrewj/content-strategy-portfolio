@@ -26,9 +26,13 @@ The request path does not require proprietary or customer data. Do not put secre
 
 The Studio requests Claude’s [structured JSON format](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and separates provider, stop reason, JSON parsing, and local validation failures. Logs carry a stage and bounded diagnostic code, not brief text or raw responses. Local limits, citations, and exact evidence checks remain in place. A finite product-claim check rejects common unsupported actions, promises, and recovery instructions; an explicit review notice covers the residual risk. The browser escapes model text before formatting a limited set of presentational Markdown. There are no new provider calls, auto-retries, dependencies, or production configuration changes. Production post-merge spot checks confirmed this release is live but identified a remaining generation failure: the common contract applies evaluation-finding requirements to drafting. The follow-up separates the provider response formats by mode. Generate returns draft text, cited standards, and review notes; evaluate also returns findings backed by exact input evidence. Local citation and product-claim checks persist. The UI response still includes an empty findings list for drafts.
 
-## Vetted starting-point drafts (proposed)
+## Vetted starting-point drafts (#83, historical)
 
 If a generated draft passes model response and citation validation but fails the product-fact check, the Studio can return an independently authored neutral draft for one of three recognized fictional briefs. The fallback must match the brief and scenario, use current approved guidance, and pass the same local checks. It does not reuse any portion of the rejected draft or make a second provider call. The response identifies the source explicitly. Other failures and unrecognized briefs do not use the fallback.
+
+## Plain-language drafting (proposed)
+
+Drafting accepts product facts in ordinary prose. A structurally valid AI draft remains available when some details or citations cannot be verified. Only matching citations from the retrieved record set are shown; specific assumptions and questionable details are presented for review. A model draft is not confirmation of product facts. This replaces the three known-example templates and the hard draft rejection for fact and citation issues. Evaluation is separate and still fails closed on invalid evidence or citations. Runtime configuration, request bounds, and provider limits remain unchanged.
 
 ## Quality and release
 

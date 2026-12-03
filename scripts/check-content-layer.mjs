@@ -24,7 +24,6 @@ assert.throws(()=>validateResponse(example,grounded,'evaluate','Different input'
 console.log('Grounding and citation checks passed');
 
 import {createStudioHandler} from '../api/content-layer.js';
-import {selectVettedDraft} from '../lab/studio-fallback.js';
 import {renderStudioCopy} from '../lab/studio-render.js';
 const simple='Write headline and intro copy for account summary for a financial website.';
 const complex='Write engaging headlines and intro copy for account summary, money transfer, watchlist, and positions pages for a financial website.';
@@ -36,10 +35,11 @@ const draft=output=>({output,citations:['LANG-001'],review:[]});
 const basic=draft('Account summary\nA snapshot of your account.');
 const four=draft('**Account summary**\nA snapshot of your account.\n\n**Money transfer**\nAbout money transfers.\n\n**Watchlist**\nA closer look at your watchlist.\n\n**Positions**\nAn overview of your positions.');
 const fakeEnv={ENABLE_CONTENT_LAYER_AI:'true',ANTHROPIC_API_KEY:'stub-key',UPSTASH_REDIS_REST_URL:'https://example.invalid',UPSTASH_REDIS_REST_TOKEN:'stub-token'};
-async function callStudio({input=simple,mode='generate',provider=basic,ip=true,global=true,context={}}={}){
-  const logs=[], warnings=[], trace=[];
+async function callStudio({input=simple,mode='generate',provider=basic,ip=true,global=true,context={},noGuidance=false}={}){
+  const logs=[], trace=[];
   const handler=createStudioHandler({
     env:fakeEnv,
+    ...(noGuidance?{retrieveKnowledge:()=>[]}:{}),
     createLimits:()=>({perIp:{limit:()=>{trace.push('ip');return {success:ip};}},global:{limit:()=>{trace.push('global');return {success:global};}}}),
     createClient:()=>({messages:{create:async request=>{
       trace.push('provider');
@@ -59,14 +59,19 @@ async function callStudio({input=simple,mode='generate',provider=basic,ip=true,g
         assert.match(request.system,/verbatim substring/);
       }else{
         assert.match(request.system,/Do not report findings/);
+        assert.match(request.system,/ordinary-language brief/);
+        assert.match(request.system,/reasonable drafting choices/);
+        assert.match(request.system,/concrete question to review/);
+        assert.match(request.system,/use an empty citations list/);
       }
-      assert.ok(payload.knowledge.some(r=>r.id==='LANG-001'));
+      if(noGuidance)assert.deepEqual(payload.knowledge,[]);
+      else assert.ok(payload.knowledge.some(r=>r.id==='LANG-001'));
       if(provider instanceof Error)throw provider;
       return provider.stop_reason?provider:responseFor(provider);
     }}}),
-    logger:{error:(_,value)=>logs.push(value),warn:(_,value)=>warnings.push(value)}
+    logger:{error:(_,value)=>logs.push(value)}
   });
-  const out={trace,logs,warnings};
+  const out={trace,logs};
   const res={setHeader(){},status(code){out.status=code;return this;},json(data){out.data=data;}};
   await handler({method:'POST',body:{mode,input,context},headers:{}},res);
   return out;
@@ -79,7 +84,9 @@ for(const [input,provider] of [[simple,basic],[complex,four]]){
   assert.equal(out.data.source,undefined);
   assert.deepEqual(out.data.findings,[]);
   assert.equal(out.data.citations[0].id,'LANG-001');
-  assert.match(out.data.review.at(-1),/Verify product capabilities/);
+  assert.equal(out.data.reviewStatus,'unverified');
+  assert.equal(out.data.citationStatus,'verified');
+  assert.equal(out.data.factWarning,undefined);
 }
 assert.match(renderStudioCopy(four.output),/<strong>Watchlist<\/strong>/);
 assert.equal(renderStudioCopy('## Example\n\n- **Draft**\n- <img src=x onerror=alert(1)>'),'<h4>Example</h4><ul><li><strong>Draft</strong></li><li>&lt;img src=x onerror=alert(1)&gt;</li></ul>');
@@ -94,48 +101,109 @@ const noFindings=await callStudio({input:evaluationInput,mode:'evaluate',provide
 assert.equal(noFindings.status,200);
 assert.deepEqual(noFindings.data.findings,[]);
 
-const fallbackCases=[
-  [simple,inventedAccount,'LANG-001',/Account summary/,{}],
-  [complex,inventedAccount,'LANG-001',/Account summary[\s\S]*Money transfer[\s\S]*Watchlist[\s\S]*Positions/,{}],
-  [transferError,inventedRecovery,'COMP-003',/^We couldn’t complete your transfer\.$/,{components:'Errors',domains:'Money movement',intents:'Transfer funds'}]
-];
-for(const [input,output,rule,expected,context] of fallbackCases){
-  const result=await callStudio({input,provider:draft(output),context});
+const errorResult=await callStudio({input:transferError,context:{components:'Errors',domains:'Money movement',intents:'Transfer funds'},provider:{output:'We couldn’t complete your transfer.',citations:['COMP-003'],review:['Recovery is unknown.']}});
+assert.equal(errorResult.status,200);
+assert.equal(errorResult.data.output,'We couldn’t complete your transfer.');
+assert.equal(errorResult.data.factWarning,undefined);
+assert.equal(errorResult.data.reviewStatus,'unverified');
+assert.deepEqual(errorResult.data.citations.map(r=>r.id),['COMP-003']);
+
+const provided=await callStudio({
+  input:'Write microcopy for this fictional transfer page. You can start a transfer here.',
+  provider:draft('You can start a transfer.')
+});
+assert.equal(provided.status,200);
+assert.equal(provided.data.factWarning,undefined);
+
+for(const [input,output] of [[simple,inventedAccount],[complex,inventedAccount],[transferError,inventedRecovery],['Write a pending payment reminder', 'You can cancel a payment.']]){
+  const result=await callStudio({input,provider:draft(output)});
   assert.equal(result.status,200);
-  assert.equal(result.data.source,'vetted_fallback');
-  assert.match(result.data.notice,/unconfirmed product detail/);
-  assert.match(result.data.output,expected);
-  assert.doesNotMatch(result.data.output,/recent activity|start a transfer|try again|tomorrow/i);
-  assert.deepEqual(result.data.citations.map(r=>r.id),[rule]);
-  assert.deepEqual(result.data.findings,[]);
+  assert.equal(result.data.output,output);
+  assert.match(result.data.factWarning,/may assume a product capability/);
+  assert.equal(result.data.reviewStatus,'unverified');
+  assert.deepEqual(result.data.citations.map(r=>r.id),['LANG-001']);
   assert.deepEqual(result.trace,['ip','global','provider']);
-  assert.deepEqual(result.warnings,[{stage:'response-validation',code:'product_fact_unverified'}]);
+  assert.deepEqual(result.logs,[]);
 }
-assert.equal(selectVettedDraft(transferError,{},[]),null);
-assert.equal(selectVettedDraft(transferError,{},[{id:'COMP-003',version:'2.0'}]),null);
-assert.ok(selectVettedDraft('  '+simple.toUpperCase().replace('headline and','headline   and')+'  ',{},ground(data,{})));
+
+for(const citations of [undefined,[],['UNKNOWN'],[' UNKNOWN '],[{id:'LANG-001'}]]){
+  const result=await callStudio({provider:{...basic,citations}});
+  assert.equal(result.status,200);
+  assert.equal(result.data.output,basic.output);
+  assert.equal(result.data.citationStatus,'none');
+  assert.deepEqual(result.data.citations,[]);
+  assert.match(result.data.review.at(-1),/No citations could be verified/);
+}
+const partial=await callStudio({provider:{...basic,citations:['LANG-001','GOV-001','UNKNOWN','LANG-001'],review:[null,'','Model review note.'],findings:[validFinding],source:'verified'}});
+assert.equal(partial.status,200);
+assert.equal(partial.data.citationStatus,'partial');
+assert.deepEqual(partial.data.citations.map(r=>r.id),['LANG-001']);
+assert.equal(partial.data.source,undefined);
+assert.deepEqual(partial.data.findings,[]);
+assert.equal(partial.data.review[0],'Model review note.');
+assert.match(partial.data.review.at(-1),/were omitted/);
+
+// Unfamiliar scenarios exercise transport and review behavior, not live model quality.
+const unfamiliar=[
+  {
+    input:'Need a quick confirmation for freezing a debit card. They pressed Freeze and it worked. We have not decided what happens to recurring payments.',
+    output:'Card frozen',
+    review:['Assumed a short confirmation title because the action is already complete. Confirm what happens to recurring payments before describing their status.'],
+    citations:['LANG-001','UNRETRIEVED-CARD-RULE'], status:'partial'
+  },
+  {
+    input:'Switching from paper to digital statements. They still arrive monthly. Please write a settings label and helper text. No launch date has been set.',
+    output:'Paperless statements\nGet your monthly statements digitally.',
+    review:['Should the helper text say when the change takes effect? No effective date was supplied.'],
+    citations:[], status:'none'
+  },
+  {
+    input:'I need two brief lines introducing a joint account application. The audience is couples, but we do not know whether both people need to be present or what they must bring.',
+    output:'Apply for a joint account\nStart setting up an account together.',
+    review:['Assumed an invitation to begin rather than a checklist. Confirm who must be present and what information applicants need before adding instructions.'],
+    citations:['LANG-001'], status:'verified'
+  },
+  {
+    input:'Our fictional app couldn’t send the money. Write the error text. Nobody’s told us what to recommend next.',
+    output:'We couldn’t send your money.',
+    review:['What should customers do after this error? No next step was supplied.'],
+    citations:['COMP-003'], status:'verified'
+  }
+];
+for(const novel of unfamiliar){
+  const {input,output,review,citations,status}=novel;
+  const out=await callStudio({input,provider:{output,review,citations}});
+  assert.equal(out.status,200);
+  assert.equal(out.data.output,output);
+  assert.deepEqual(out.data.review.slice(0,review.length),review);
+  assert.equal(out.data.citationStatus,status);
+  assert.equal(out.data.reviewStatus,'unverified');
+  assert.deepEqual(out.data.citations.map(record=>record.id),citations.filter(id=>id!=='UNRETRIEVED-CARD-RULE'));
+  assert.equal(out.data.source,undefined);
+  assert.deepEqual(out.trace,['ip','global','provider']);
+}
+
+const noGuidance=await callStudio({input:unfamiliar[1].input,provider:unfamiliar[1],noGuidance:true});
+assert.equal(noGuidance.status,200);
+assert.equal(noGuidance.data.output,unfamiliar[1].output);
+assert.equal(noGuidance.data.citationStatus,'none');
+assert.deepEqual(noGuidance.trace,['ip','global','provider']);
+const noEvaluationGuidance=await callStudio({mode:'evaluate',noGuidance:true});
+assert.equal(noEvaluationGuidance.status,422);
+assert.deepEqual(noEvaluationGuidance.trace,[]);
 
 const failures=[
   [{input:complex,provider:responseFor('{"output":','max_tokens')},422,'response-parse','output_truncated'],
   [{provider:responseFor('{"output":')},502,'response-parse','output_parse_failed'],
   [{provider:responseFor('','refusal')},422,'response-parse','provider_refusal'],
   [{provider:responseFor('', 'stop_sequence')},502,'response-parse','output_incomplete'],
-  [{provider:{output:'Hi'}},502,'response-validation','output_shape_invalid'],
-  [{provider:{...basic,citations:[]}},502,'response-validation','citation_invalid'],
-  [{provider:{...basic,citations:['UNKNOWN']}},502,'response-validation','citation_invalid'],
-  [{provider:{...basic,findings:[{id:'LANG-001',evidence:'',explanation:'Evaluation-only content'}]}},502,'response-validation','output_shape_invalid'],
+  [{provider:{...basic,output:''}},502,'response-validation','output_shape_invalid'],
+  [{mode:'evaluate',provider:{...basic,findings:[],citations:[]}},502,'response-validation','citation_invalid'],
+  [{mode:'evaluate',provider:{...basic,findings:[],citations:['LANG-001','UNKNOWN']}},502,'response-validation','citation_invalid'],
   [{mode:'evaluate',provider:basic},502,'response-validation','output_shape_invalid'],
   [{mode:'evaluate',provider:{...basic,findings:[{id:'LANG-001',evidence:'Not in input',explanation:'Unsupported evidence'}]}},502,'response-validation','finding_evidence_invalid'],
   [{mode:'evaluate',input:evaluationInput,provider:{...basic,findings:[{...validFinding,id:'UNKNOWN'}]}},502,'response-validation','finding_evidence_invalid'],
   [{mode:'evaluate',input:evaluationInput,provider:{...basic,findings:[{...validFinding,evidence:' ' }]}},502,'response-validation','finding_evidence_invalid'],
-  [{input:simple+' with actual capabilities',provider:draft(inventedAccount)},422,'response-validation','product_fact_unverified'],
-  [{input:simple,context:{components:'Errors'},provider:draft(inventedAccount)},422,'response-validation','product_fact_unverified'],
-  [{input:transferError,context:{domains:'Account balances'},provider:draft(inventedRecovery)},422,'response-validation','product_fact_unverified'],
-  [{input:transferError.replace('could not','could'),provider:draft(inventedRecovery)},422,'response-validation','product_fact_unverified'],
-  [{input:transferError.replace('unknown','known'),provider:draft(inventedRecovery)},422,'response-validation','product_fact_unverified'],
-  [{input:transferError+' Actually, the transfer completed.',provider:draft(inventedRecovery)},422,'response-validation','product_fact_unverified'],
-  [{input:transferError,provider:{...draft(inventedRecovery),citations:['UNKNOWN']}},502,'response-validation','citation_invalid'],
-  [{input:'The transfer failed. The recovery path is unknown.',provider:draft('Your transfer failed. Try again tomorrow or start another transfer.')},422,'response-validation','product_fact_unverified'],
   [{provider:Object.assign(Error('secret-input and fake-key'),{status:429})},502,'provider','upstream_failure']
 ];
 for(const [options,status,stage,code] of failures){
@@ -145,12 +213,8 @@ for(const [options,status,stage,code] of failures){
   assert.equal(result.logs[0].code,code);
   assert.equal(result.data.output,undefined);
   assert.equal(result.data.source,undefined);
-  assert.deepEqual(result.warnings,[]);
   assert.doesNotMatch(JSON.stringify(result),/secret-input|fake-key|stub-key|stub-token/);
 }
-const provided=await callStudio({input:simple+'\nConfirmed product fact: You can start a transfer.',provider:draft('Account summary\nYou can start a transfer.')});
-assert.equal(provided.status,200);
-assert.equal((await callStudio({input:simple+'\nConfirmed product fact: You can start a transfer.',provider:draft('You can schedule a transfer.')})).status,422);
 const ipLimit=await callStudio({ip:false});
 assert.equal(ipLimit.status,429);
 assert.deepEqual(ipLimit.trace,['ip']);
