@@ -19,9 +19,15 @@ Use the portfolio homepage and case-study editorial layer as the visual source o
 
 Homepage uses shared site CSS, a homepage layer and editorial overrides. Case studies mostly share editorial styles, with separate artwork/layout styles where needed. The Lab loads its own stylesheet with a warm palette, rust accent and different header/footer markup. Include privacy and archived tools in the inventory, without re-enabling historical tools. Lab-specific view switcher, context controls, result grids, and standards metadata should keep their functional organization.
 
-## Initial audit findings
+## Initial audit findings (before phase 1)
 
 At 1,363 px in the live browser, the homepage display headline used Georgia on `#fafaf7`; the Lab used DM Sans on `#f4f1ea`. The Lab control border `#bfb7a9` on `#fffdf9` is only about 2:1. A distinct interactive-border token should reach 3:1 where that boundary is needed to identify the control. The Lab view switcher currently uses page-state semantics for same-page panels; define selected state and keyboard behavior together. Respect reduced motion for Lab scrolling. Retain the application’s context controls and result layouts; do not force them into the editorial reading width.
+
+## Lab controls · v0.4 phase 1
+
+The four view buttons wrap and expose the selected panel with `aria-pressed` and `aria-controls`. Native Tab and Shift+Tab move focus independently of selection. Enter or Space activates the focused view.
+
+Lab fields share `--control-edge` (#58616a), including the native Studio task select. The separate `--focus-ring` role uses the existing rust accent. Against field, inset and canvas surfaces, the minimum measured contrasts are 5.16:1 for the edge and 6.28:1 for the ring. Local Chromium checks covered 320, 375 and 1280 CSS pixels.
 
 ## Acceptance checks
 
