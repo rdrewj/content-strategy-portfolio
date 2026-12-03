@@ -102,7 +102,7 @@ $('ai-run').addEventListener('click',async()=>{
   const findings=!draft&&result.findings.length?'<h4>Findings</h4>'+result.findings.map(f=>'<div class="finding"><strong>'+escapeHtml(f.id)+'</strong><p>'+escapeHtml(f.evidence)+'</p><p>'+escapeHtml(f.explanation)+'</p></div>').join(''):'';
   const citations=result.citations.length?'<h4>Cited guidance</h4>'+result.citations.map(r=>'<div class="finding"><strong>'+escapeHtml(r.id+' · '+r.title+' · v'+r.version)+'</strong><p>'+escapeHtml(r.rule)+'</p></div>').join(''):'';
   const review=result.review.length?'<h4>Things to check</h4>'+result.review.map(renderStudioCopy).join(''):'';
-  $('ai-result').innerHTML='<h3>'+(draft?'Draft':'Evaluation')+'</h3>'+warning+renderStudioCopy(result.output)+findings+citations+review+(draft?'':'<p>Experimental evaluation; not compliance certification.</p>');
+  $('ai-result').innerHTML='<h3>'+(draft?(result.output?'Draft':'Needs review'):'Evaluation')+'</h3>'+warning+renderStudioCopy(result.output)+findings+citations+review+(draft?'':'<p>Experimental evaluation; not compliance certification.</p>');
  }catch(error){if(revision===aiRevision)$('ai-result').textContent=error.message;}
  finally{aiBusy=false;$('ai-run').disabled=!state.ready||!$('ai-input').value.trim();}
 });

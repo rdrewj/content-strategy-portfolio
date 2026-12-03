@@ -35,13 +35,18 @@ const draft=output=>({output,citations:['LANG-001'],review:[]});
 const basic=draft('Account summary\nA snapshot of your account.');
 const four=draft('**Account summary**\nA snapshot of your account.\n\n**Money transfer**\nAbout money transfers.\n\n**Watchlist**\nA closer look at your watchlist.\n\n**Positions**\nAn overview of your positions.');
 const fakeEnv={ENABLE_CONTENT_LAYER_AI:'true',ANTHROPIC_API_KEY:'stub-key',UPSTASH_REDIS_REST_URL:'https://example.invalid',UPSTASH_REDIS_REST_TOKEN:'stub-token'};
-async function callStudio({input=simple,mode='generate',provider=basic,ip=true,global=true,context={},noGuidance=false}={}){
+async function callStudio({input=simple,mode='generate',provider=basic,ip=true,global=true,context={},noGuidance=false,setupFailure=false}={}){
   const logs=[], trace=[];
+  const gate=(name,result)=>({limit:async()=>{
+    trace.push(name);
+    if(result instanceof Error)throw result;
+    return typeof result==='boolean'?{success:result}:result;
+  }});
   const handler=createStudioHandler({
     env:fakeEnv,
     ...(noGuidance?{retrieveKnowledge:()=>[]}:{}),
-    createLimits:()=>({perIp:{limit:()=>{trace.push('ip');return {success:ip};}},global:{limit:()=>{trace.push('global');return {success:global};}}}),
-    createClient:()=>({messages:{create:async request=>{
+    createLimits:()=>({perIp:gate('ip',ip),global:gate('global',global)}),
+    createClient:()=>{if(setupFailure)throw Error('fake-key');return {messages:{create:async request=>{
       trace.push('provider');
       const payload=JSON.parse(request.messages[0].content);
       assert.equal(payload.input,input);
@@ -68,7 +73,7 @@ async function callStudio({input=simple,mode='generate',provider=basic,ip=true,g
       else assert.ok(payload.knowledge.some(r=>r.id==='LANG-001'));
       if(provider instanceof Error)throw provider;
       return provider.stop_reason?provider:responseFor(provider);
-    }}}),
+    }}};},
     logger:{error:(_,value)=>logs.push(value)}
   });
   const out={trace,logs};
@@ -221,4 +226,41 @@ assert.deepEqual(ipLimit.trace,['ip']);
 const globalLimit=await callStudio({global:false});
 assert.equal(globalLimit.status,429);
 assert.deepEqual(globalLimit.trace,['ip','global']);
+for(const gate of ['ip','global']){
+  for(const failure of [{success:true,reason:'timeout'},Error('fake-key'),null]){
+    const result=await callStudio({[gate]:failure});
+    assert.ok([502,503].includes(result.status));
+    assert.deepEqual(result.trace,gate==='ip'?['ip']:['ip','global']);
+    assert.equal(result.logs[0].stage,'rate-limit-'+gate);
+    assert.doesNotMatch(JSON.stringify(result),/fake-key/);
+  }
+}
+const setup=await callStudio({setupFailure:true});
+assert.deepEqual(setup.trace,[]);
+assert.equal(setup.logs[0].stage,'provider-setup');
+for(const provider of [Error('network timeout'),responseFor('{')]){
+  const result=await callStudio({provider});
+  assert.deepEqual(result.trace,['ip','global','provider']);
+  assert.equal(result.status,502);
+}
+for(const [input,output] of [
+  ['Do not promise no fees.','No fees.'],
+  ['Visitors cannot reserve lockers.','You can reserve lockers.'],
+  ['Write a pickup reminder. Avoid promising overnight delivery.','Overnight delivery.'],
+  ["A tram arrival display. Don’t say arrivals update instantly.",'Updates arrive instantly.']
+]){
+  const result=await callStudio({input,provider:draft(output)});
+  assert.equal(result.status,200);
+  assert.equal(result.data.output,'');
+  assert.match(result.data.factWarning,/may conflict/);
+}
+for(const review of [undefined,'unclear',['  '],[null,'Check the date.'],Array(13).fill('Check the date.')]){
+  const result=await callStudio({input:'Friendly heading for a museum kiosk. Do not use slang.',provider:{...draft('Welcome to the museum'),review}});
+  assert.equal(result.data.output,'Welcome to the museum');
+  assert.equal(result.data.factWarning,undefined);
+  assert.ok(result.data.review.some(note=>note.includes('notes are incomplete')));
+  if(Array.isArray(review)&&review.includes('Check the date.'))assert.ok(result.data.review.includes('Check the date.'));
+  const evaluated=await callStudio({mode:'evaluate',provider:{...basic,findings:[],review}});
+  assert.equal(evaluated.status,502);
+}
 console.log('Studio API regression checks passed (synthetic provider responses; no live model calls)');
