@@ -90,6 +90,8 @@ The versioned case contract lives in `evaluation/v0.5/case.schema.json`. `evalua
 - Capture citation expectations separately from retrieval expectations. Citation ID membership can be checked mechanically; whether the cited record actually supports a claim requires review.
 - Include ordinary, conflicting, missing and ambiguous cases. Only `approved` cases count in reported results; `illustrative`, `draft` and `retired` cases do not.
 
+The JSON Schema checks field shape and basic types, not whether the annotations are correct. A later corpus validator and human review must also confirm that must-retrieve IDs are relevant, disallowed IDs are not labeled relevant, must-cite IDs are allowed, and every record ID exists in the pinned knowledge snapshot. Keep those semantic checks separate from model performance results.
+
 ### Measure each layer separately
 
 - **Retrieval recall:** required relevant records returned divided by required relevant records labeled for the case. Also report relevant-record coverage across the full relevant set.
