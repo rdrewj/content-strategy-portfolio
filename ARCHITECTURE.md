@@ -8,8 +8,8 @@ Current implementation was reconciled against main `9e8557a44c404f5fae7335872ea1
 | --- | --- |
 | Portfolio | Static HTML on Vercel, primarily styled by shared CSS and page-level overrides. Case studies, privacy page and résumé are independent of the Lab API. |
 | Knowledge browser | `/lab/` reads `lab/standards.json` directly. Schema 2.0 includes 18 standards, 3 terminology records and 5 component records, including draft records. Records carry IDs, owners, versions, applicability and relationships. |
-| Deterministic evaluator | `lab/engine.js` filters approved records by component, domain and intent and tests configured phrases in the browser. It distinguishes automated findings from rules requiring human review. |
-| AI Studio | `lab/app.js` posts a bounded fictional input, mode and optional context to `/api/content-layer`. The server separately loads, validates and retrieves approved applicable records, excluding governance-only records from model grounding. |
+| Deterministic evaluator | The Lab's **Standards check** (`lab/engine.js`) filters approved records by component, domain and intent, then tests configured phrases in the browser without an AI provider. It distinguishes automated findings from rules requiring human review. |
+| AI Studio | The **Evaluate with AI** task in `lab/app.js` posts a bounded fictional input, mode and optional context to `/api/content-layer`. The server separately loads, validates and retrieves approved applicable records, excluding governance-only records from model grounding. This is provider-backed and requires human review. |
 | Archived tools | CSX Audit and Copy Clinic remain visible as historical work. Their dedicated API endpoints return 410 by default; this is separate from the Studio API. |
 
 ## Studio runtime
