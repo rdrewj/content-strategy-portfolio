@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --color-canvas: #fafaf7;
+  --color-surface: #fafaf7;
+  --color-surface-inset: #f0f2ef;
+  --color-ink: #202830;
+  --color-ink-muted: #58616a;
+  --color-border: #d3dadc;
+  --color-control-edge: #58616a;
+  --color-accent: #245a75;
+  --color-accent-soft: #eaf0f2;
+  --color-highlight: #e8d789;
+  --color-focus: #8b3a2a;
+  --color-success: #285c49;
+  --color-success-soft: #e8f1ec;
+  --color-warning: #875b11;
+  --color-warning-soft: #fbf2d9;
+  --color-error: #a13431;
+  --color-error-soft: #fbe9e7;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --text-small: 0.75rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.05rem, 2vw, 1.2rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --width-reading: 68ch;
+  --width-app: 1100px;
+}
