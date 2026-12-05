@@ -36,7 +36,7 @@ Drafting accepts product facts in ordinary prose. A structurally valid AI draft 
 
 ## Evaluation artifacts · v0.5 in progress
 
-The repository contains a versioned case schema, a review rubric, and 32 synthetic draft cases across ordinary, conflicting, missing and ambiguous contexts. `scripts/check-benchmark.mjs` checks corpus structure and references as part of `pnpm check`. These files are planning and validation artifacts: there is no benchmark runner, scored corpus, dashboard, approved case set or measured quality baseline yet. Case content is not part of the Lab runtime flow.
+The repository contains a versioned case schema, a review rubric and 32 approved synthetic cases across ordinary, conflicting, missing and ambiguous contexts. `scripts/check-benchmark.mjs` validates approved record labels against the same applicability function used by the Lab. `scripts/run-benchmark.mjs` invokes the Lab's `retrieve()` function and reports deterministic retrieval coverage, required-record recall, irrelevant retrieval and disallowed-record retrieval; it makes no model calls. The current reference calculation returns all 71 labeled relevant records and all 29 required records, while 143 of 214 returned records are outside the per-case relevant set (66.8%). This is a context-filter baseline, not semantic retrieval or model-quality evidence. Citation validity against generated output, unsupported-claim coverage and editorial quality still require output review. Case content is not part of the Lab runtime flow.
 
 ## Quality and release
 
