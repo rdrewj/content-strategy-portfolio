@@ -36,9 +36,16 @@ Lab fields share `--control-edge` (#58616a), including the native Studio task se
 - Check keyboard order and visible focus, semantic labels, status announcements, contrast, no unintended horizontal overflow, readable reflow and no dependence on color alone.
 - Keep the browser reference and this file aligned with shipped code. Record verification width, surface and known exceptions.
 
+## Shared foundations and reference · v0.4 phase 2 · complete
 
-## Shared foundations and reference · v0.4 phase 2
+PR #89 merged as `f6a30104f713702b63ab44ae1049af32d64b0428`. It adds semantic roles in `assets/tokens.css`, maps the portfolio editorial layer and Lab to those roles, aligns Lab display typography, and publishes `/lab/design-system.html` as a living browser reference. The Lab keeps its separate application layouts and context controls.
 
-PR #89 adds semantic roles in `assets/tokens.css`, maps the portfolio editorial layer and Lab to those roles, aligns Lab display typography, and publishes `/lab/design-system.html` as a living browser reference. The Lab keeps its separate application layouts and context controls.
+Contrast calculations recorded with the PR are 6.03:1 and 5.60:1 for control edges on canvas and inset surfaces, and 7.34:1 and 6.82:1 for focus on those surfaces.
 
-The protected Vercel preview returned HTTP 200 for the Lab, reference page, shared token sheet, and relevant CSS resources. Calculated text-to-surface contrast is 6.03:1 and 5.60:1 for control edges on the canvas and inset surfaces, and 7.34:1 and 6.82:1 for the focus ring. Rendered keyboard and viewport checks remain pending; this phase is not complete until those checks are recorded.
+### Rendered verification · December 5, 2026
+
+On the public Lab page and design reference in Chrome, viewport checks at 320, 375 and 1280 CSS px found no horizontal document overflow (document and body widths matched the viewport). Both pages reflowed at 320 and 375; at 1280 they used their desktop layouts.
+
+Keyboard checks confirmed the reference page's sequential Tab order through the skip link, brand/navigation, search, select, textarea, buttons and link; the focused example button displayed a distinct ring. On the Lab, Tab reached the view selector, Enter activated Evaluate content and changed the selected view, and Shift+Tab plus Enter returned to Knowledge.
+
+Scope limits: this was a focused pass on the Lab's default Knowledge view and the reference page, not a sweep of every filter combination or Studio result, Governance, loading/error/success layout. It used Chrome only and does not establish screen-reader announcements or behavior in other browser engines. Treat those items as unverified, not passed. No code tests were added or run for this documentation closeout.

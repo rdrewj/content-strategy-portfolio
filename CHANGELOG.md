@@ -2,9 +2,11 @@
 
 This is a record of completed repository releases, not an assertion that every workflow was exercised against production. Planned work belongs in the [roadmap](ROADMAP.md).
 
-## v0.4 · In progress
+## v0.4 · Shared design system · implemented December 5, 2026
 
-- [#86](https://github.com/rdrewj/content-strategy-portfolio/pull/86) merged wrapping Lab view controls, selected-panel semantics, stronger native field boundaries and visible focus. Local Chromium checks covered 320, 375 and 1280 CSS px; the broader shared design system is still pending.
+- [#86](https://github.com/rdrewj/content-strategy-portfolio/pull/86) merged wrapping Lab view controls, selected-panel semantics, stronger native field boundaries and visible focus.
+- [#89](https://github.com/rdrewj/content-strategy-portfolio/pull/89) added shared semantic visual tokens, mapped the portfolio and Lab styles to them, aligned Lab display type and published the living [design reference](https://www.rdrewj.com/lab/design-system.html).
+- Public Chrome checks on December 5 covered the Lab and design reference at 320, 375 and 1280 CSS px with no horizontal document overflow. Keyboard checks confirmed the reference's visible focus example and Lab view switching. See [Design system](DESIGN-SYSTEM.md) for scope and limitations. Screen-reader and other-browser verification remains untested.
 
 ## v0.3.1 · Reliability patches verified December 4, 2026
 
