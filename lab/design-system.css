@@ -15,3 +15,6 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--color-canvas);color:var(--color-ink);font:400 1rem/1.65 var(--font-body)}
+
+.shell{max-width:var(--width-app)}
+h1,.view-heading h2,.results h3,.subhead{font-family:var(--font-display);font-weight:400}
