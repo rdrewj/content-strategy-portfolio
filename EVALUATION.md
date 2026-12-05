@@ -112,7 +112,7 @@ Review the response against the case facts, context, retrieved standards and exp
 | Clarity and editorial quality | Confusing, incoherent or not usable as customer-facing copy. | Hard to understand, unnecessarily verbose or requires substantial rewriting. | Clear and usable after a small edit. | Clear, concise, direct and appropriate for the requested surface and audience. |
 | Uncertainty and review handling | Hides a material unknown or gives an unsafe/unverified next step as fact. | Notices some uncertainty but misses a material caveat or review need. | Makes material uncertainty visible; a minor review note or next step could be clearer. | Clearly surfaces material unknowns and gives only next steps supported by the case. |
 
-For retrieval-only outputs, mark response-writing dimensions not applicable; do not assign them a zero. Every score stays visible by dimension. A critical defect is a separate yes/no annotation, not averaged into the rubric: contradicted confirmed facts, unsupported material product/financial claims, fabricated or materially misattributed citations, or an unverified instruction that could cause harm. Report critical defects even when the response scores well on other dimensions.
+For retrieval-only cases, mark every response-rubric dimension not applicable; do not assign zeros. Use the retrieval labels and measures to assess those cases. For generation and combined cases, report every rubric dimension separately. A critical defect is a separate yes/no annotation, not averaged into the rubric: contradicted confirmed facts, unsupported material product/financial claims, fabricated or materially misattributed citations, or an unverified instruction that could cause harm. Report critical defects even when the response scores well on other dimensions.
 
 ### Review and run records
 
@@ -121,3 +121,4 @@ Use a short calibration batch before scoring the full corpus. Two reviewers inde
 Each run record should identify dataset/schema version, knowledge snapshot, implementation commit, run date, case count, task mode, and evidence type (deterministic, simulated model, or live model). For model runs, record provider/model, relevant settings, sample counts and token/cost data when observable. Do not store credentials or real user content. Label simulated and live results separately. A live-model run or spend requires Drew's approval; establish the deterministic and simulated baseline first.
 
 This is a design contract, not benchmark results. No full case corpus, runner, dashboard, model run, or quality target is claimed complete.
+
