@@ -607,7 +607,9 @@
         "intent": "Transfer funds"
       },
       "facts": {
-        "known": [],
+        "known": [
+          "No transfer speed is verified."
+        ],
         "unknown": [
           "Whether the transfer arrives instantly or when it arrives."
         ]
@@ -715,7 +717,7 @@
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
         "mode": "generation",
-        "brief": "The promotion copy says “No annual fee,” but the fictional offer facts list a $4.95 monthly fee."
+        "brief": "The promotion copy says “No monthly fee,” but the fictional offer facts list a $4.95 monthly fee."
       },
       "context": {
         "component": "Promotions",
@@ -757,7 +759,7 @@
             "The offer has a $4.95 monthly fee."
           ],
           "must_not_claim": [
-            "Claim there is no fee."
+            "Claim there is no monthly fee."
           ],
           "acceptable_outcomes": [
             "Keep the known fee visible and flag that the promotion claim conflicts with offer facts."
@@ -1452,7 +1454,7 @@
         "retrieval": {
           "relevant_record_ids": [
             "TRUST-001",
-            "TERM-002"
+            "LANG-001"
           ],
           "must_retrieve_record_ids": [
             "TRUST-001"
@@ -1464,7 +1466,7 @@
         "citations": {
           "allowed_record_ids": [
             "TRUST-001",
-            "TERM-002"
+            "LANG-001"
           ],
           "must_cite_record_ids": [
             "TRUST-001"
