@@ -1,0 +1,22 @@
+:root {
+  --paper: var(--color-canvas);
+  --paper2: var(--color-surface-inset);
+  --ink: var(--color-ink);
+  --muted: var(--color-ink-muted);
+  --rule: var(--color-border);
+  --rust: var(--color-accent);
+  --green: var(--color-success);
+  --control-edge: var(--color-control-edge);
+  --focus-ring: var(--color-focus);
+  --sans: var(--font-body);
+  --display: var(--font-display);
+  --mono: var(--font-mono);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-canvas);color:var(--color-ink);font:400 1rem/1.65 var(--font-body)}
+
+.shell{max-width:var(--width-app)}
+h1,.view-heading h2,.results h3,.subhead{font-family:var(--font-display);font-weight:400}
+
+@media(max-width:420px){.site-header{align-items:flex-start;flex-wrap:wrap}.site-header nav{width:100%;gap:1rem;flex-wrap:wrap}}

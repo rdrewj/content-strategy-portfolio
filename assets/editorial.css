@@ -1,10 +1,10 @@
 /* Drew Johnson: editorial typography, ink-blue annotations, real work. */
 :root {
-  --paper: #fafaf7; --paper-deep: #f0f2ef; --cream: #fafaf7;
-  --ink: #202830; --ink-light: #58616a; --ink-faint: #58616a;
-  --rule: #d3dadc; --accent: #245a75; --accent-mid: #44778f;
-  --accent-soft: #eaf0f2; --highlight: #e8d789;
-  --serif: Georgia, 'Times New Roman', serif; --sans: 'DM Sans', sans-serif;
+  --paper: var(--color-canvas); --paper-deep: var(--color-surface-inset); --cream: var(--color-canvas);
+  --ink: var(--color-ink); --ink-light: var(--color-ink-muted); --ink-faint: var(--color-ink-muted);
+  --rule: var(--color-border); --accent: var(--color-accent); --accent-mid: #44778f;
+  --accent-soft: var(--color-accent-soft); --highlight: var(--color-highlight);
+  --serif: var(--font-display); --sans: var(--font-body);
 }
 html { scroll-behavior: auto; }
 body { background: var(--paper); color: var(--ink); font-weight: 400; }
