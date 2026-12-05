@@ -87,7 +87,7 @@ document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click
 })();
 $('ai-input').addEventListener('input',invalidateAI);
 $('ai-mode').addEventListener('change',()=>{
- $('ai-run').textContent=$('ai-mode').value==='evaluate'?'Evaluate copy':'Generate draft';
+ $('ai-run').textContent=$('ai-mode').value==='evaluate'?'Evaluate with AI':'Generate draft';
  invalidateAI();
 });
 $('ai-run').addEventListener('click',async()=>{
