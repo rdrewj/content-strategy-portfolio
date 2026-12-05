@@ -65,7 +65,7 @@
     "expected": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["retrieval", "response"],
+      "required": ["retrieval", "citations", "response"],
       "properties": {
         "retrieval": {
           "type": "object",
