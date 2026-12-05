@@ -16,7 +16,7 @@
       "context": {
         "component": "Links",
         "domain": "Money movement",
-        "intent": "Review transfer activity"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -73,7 +73,7 @@
       "context": {
         "component": "Buttons",
         "domain": "Money movement",
-        "intent": "Submit transfer"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -130,7 +130,7 @@
       "context": {
         "component": "Account balances",
         "domain": "Account balances",
-        "intent": "Explain available funds"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -189,7 +189,7 @@
       "context": {
         "component": "Confirmations",
         "domain": "Money movement",
-        "intent": "Confirm transfer request"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -251,8 +251,8 @@
       },
       "context": {
         "component": "Instructions",
-        "domain": "Account services",
-        "intent": "Freeze debit card"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -306,8 +306,8 @@
       },
       "context": {
         "component": "Pages",
-        "domain": "Account services",
-        "intent": "Review account page"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -363,8 +363,8 @@
       },
       "context": {
         "component": "Forms",
-        "domain": "Account services",
-        "intent": "Explain required fields"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -422,8 +422,8 @@
       },
       "context": {
         "component": "Controls",
-        "domain": "Account services",
-        "intent": "Name an icon control"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -480,7 +480,7 @@
       "context": {
         "component": "Links",
         "domain": "Money movement",
-        "intent": "Revise transfer status link"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -541,7 +541,7 @@
       "context": {
         "component": "Confirmations",
         "domain": "Money movement",
-        "intent": "Report payment state"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -604,7 +604,7 @@
       "context": {
         "component": "Notifications",
         "domain": "Money movement",
-        "intent": "Describe transfer timing"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [],
@@ -661,7 +661,7 @@
       "context": {
         "component": "Buttons",
         "domain": "Money movement",
-        "intent": "Submit transfer action"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -719,8 +719,8 @@
       },
       "context": {
         "component": "Promotions",
-        "domain": "Financial products",
-        "intent": "Describe annual fee"
+        "domain": "Any domain",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -780,8 +780,8 @@
       },
       "context": {
         "component": "Financial products",
-        "domain": "Financial products",
-        "intent": "Explain offer conditions"
+        "domain": "Any domain",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -839,8 +839,8 @@
       },
       "context": {
         "component": "Links",
-        "domain": "Financial products",
-        "intent": "Find link guidance"
+        "domain": "Any domain",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -890,8 +890,8 @@
       },
       "context": {
         "component": "Status indicators",
-        "domain": "Account services",
-        "intent": "Label an error status"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -952,7 +952,7 @@
       "context": {
         "component": "Errors",
         "domain": "Money movement",
-        "intent": "Write transfer error"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -1019,7 +1019,7 @@
       "context": {
         "component": "Confirmations",
         "domain": "Money movement",
-        "intent": "Confirm payment request"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -1081,8 +1081,8 @@
       },
       "context": {
         "component": "Promotions",
-        "domain": "Financial products",
-        "intent": "Write offer caveat"
+        "domain": "Any domain",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
@@ -1141,7 +1141,7 @@
       "context": {
         "component": "Account balances",
         "domain": "Account balances",
-        "intent": "Find balance terminology guidance"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -1193,8 +1193,8 @@
       },
       "context": {
         "component": "Icons",
-        "domain": "Account services",
-        "intent": "Name an alert icon"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
@@ -1251,7 +1251,7 @@
       "context": {
         "component": "Confirmations",
         "domain": "Money movement",
-        "intent": "Write transfer status message"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -1314,8 +1314,8 @@
       },
       "context": {
         "component": "Errors",
-        "domain": "Account services",
-        "intent": "Write account error recovery"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -1379,8 +1379,8 @@
       },
       "context": {
         "component": "Forms",
-        "domain": "Account services",
-        "intent": "Explain verification code field"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
@@ -1438,7 +1438,7 @@
       "context": {
         "component": "Transfers",
         "domain": "Money movement",
-        "intent": "Choose a transfer recipient"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -1499,7 +1499,7 @@
       "context": {
         "component": "Confirmations",
         "domain": "Money movement",
-        "intent": "Clarify transfer completion"
+        "intent": "Transfer funds"
       },
       "facts": {
         "known": [
@@ -1562,7 +1562,7 @@
       "context": {
         "component": "Pages",
         "domain": "Account balances",
-        "intent": "Name account overview section"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -1622,8 +1622,8 @@
       },
       "context": {
         "component": "Links",
-        "domain": "Account services",
-        "intent": "Find guidance for a details link"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
@@ -1674,7 +1674,7 @@
       "context": {
         "component": "Errors",
         "domain": "Money movement",
-        "intent": "Clarify a failed transaction message"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
@@ -1734,7 +1734,7 @@
       "context": {
         "component": "Charts",
         "domain": "Account balances",
-        "intent": "Describe a chart status"
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
@@ -1791,8 +1791,8 @@
       },
       "context": {
         "component": "Buttons",
-        "domain": "Financial products",
-        "intent": "Label an application button"
+        "domain": "Any domain",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [
@@ -1854,8 +1854,8 @@
       },
       "context": {
         "component": "Controls",
-        "domain": "Account services",
-        "intent": "Name an arrow control"
+        "domain": "Account balances",
+        "intent": "Any intent"
       },
       "facts": {
         "known": [],
