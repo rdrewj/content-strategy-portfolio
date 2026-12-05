@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "fix/studio-reliability-review": false
+      "fix/studio-reliability-review": false,
+      "docs/reconcile-v031": false
     }
   },
   "functions": {
