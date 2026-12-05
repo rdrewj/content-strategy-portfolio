@@ -2,7 +2,7 @@
 
 ## Evidence reconciliation · December 4, 2026
 
-Source review is pinned to main `781927ec16ea239a06923930031772a037672aaf` (merged #86). Historical observations below remain tied to their original implementation. They do not establish current production behavior.
+Current implementation was reconciled against main `9e8557a44c404f5fae7335872ea1ac7348818073` (merged #93). Historical observations below remain tied to their original implementation and do not establish current production behavior.
 
 - Merged #84 accepts ordinary-language briefs, removes authored fallback substitution, filters draft citations and flags uncertainty. PR #84 records two live unfamiliar-brief HTTP 200 spot checks at `9181924`; the order draft still mentioned unconfirmed cancellation and flagged it for review.
 - Merged #85 adds fail-closed quota timeout handling, provider setup before reservations, recognized-conflict withholding and incomplete-review warnings. PR #85 records synthetic provider/Redis and local Chromium checks, with no live provider calls.
@@ -124,7 +124,7 @@ Each run record should identify dataset/schema version, knowledge snapshot, impl
 
 `evaluation/v0.5/cases.json` now contains 32 synthetic candidate cases: eight each for ordinary, conflicting, missing and ambiguous contexts, spanning retrieval, generation and combined modes. All remain `draft` pending human review; none may be counted in benchmark results yet. Their relevance labels are pinned to the fictional knowledge snapshot in the dataset manifest.
 
-`scripts/check-benchmark.mjs` adds structural and semantic consistency checks to `pnpm check`: duplicate IDs, case/mode coverage, current record-ID references, required/relevant/disallowed relationships, citation-label relationships, known/unknown fact overlap and snapshot consistency. A direct parsed-data check against the current schema and knowledge file passed for all 32 cases. GitHub Actions Quality checks passed on commit `15ac2483c6382e05df44faeffad3fb99e09e657f` (run [47494235511](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47494235511)), including `pnpm check`. Local `pnpm check` was not run separately because this workspace has no repository checkout.
+`scripts/check-benchmark.mjs` adds structural and semantic consistency checks to `pnpm check`: duplicate IDs, case/mode coverage, current record-ID references, required/relevant/disallowed relationships, citation-label relationships, known/unknown fact overlap and snapshot consistency. A direct parsed-data check against the schema and knowledge file passed for all 32 cases. PR #93 corrected three draft annotations; those corrections do not approve the affected cases. GitHub Actions Quality checks passed on the post-merge commit `9eb3d3e54b11a889b464c081740a0cab251dc082` (run [47494664290](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47494664290)), including `pnpm check`. Local `pnpm check` was not run separately because this workspace has no repository checkout.
 
 This is a draft corpus, not benchmark results. No runner, dashboard, model run, approved case, or quality target is claimed complete.
 
