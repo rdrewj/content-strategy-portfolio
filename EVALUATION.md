@@ -20,7 +20,15 @@ Drew authorized exactly two live Generate calls. Vercel production `www.rdrewj.c
 
 Both responses contained empty findings lists and material review questions, without an authored-fallback source. The single-page draft invented account selection and recent activity; its review notes questioned those assumptions. The four-page draft invented linked accounts, settings, transfer interaction/confirmation and a watchlist path to trading. Review notes questioned several of these details but did not enumerate every unsupported claim. Both responses carried a general product-assumption warning. Review text also mentioned IDs outside the displayed validated citation list; citation validation does not sanitize every source-like reference in free text.
 
-Recommendation: close CL-01's original generation failure based on these two successful spot checks. The prototype returns drafts and visible uncertainty as intended, but it still needs human factual review. Carry CL-03 forward as a grounding limitation for v0.5 evaluation and v0.6 knowledge architecture. Do not present HTTP success or citation membership as factual correctness. These two observations are not a measured quality rate. UI rendering and browser accessibility were not retested here because browser control failed; calls used the live HTTP endpoint.
+Recommendation: close CL-01's original generation failure based on these two successful spot checks. The prototype returns drafts and visible uncertainty as intended, but it still needs human factual review. Carry CL-03 forward as a grounding limitation for v0.5 evaluation and v0.6 knowledge architecture. Do not present HTTP success or citation membership as factual correctness. These two observations are not a measured quality rate. UI rendering and browser accessibility were not retested during these two API spot checks because browser control failed; those calls used the live HTTP endpoint. A separate rendered verification was completed December 5 and recorded below.
+
+## v0.4 rendered design-system verification · December 5, 2026
+
+This was a read-only Chrome check of the public Lab and `/lab/design-system.html`, after PR #89 was merged. The site was viewed at 320, 375 and 1280 CSS px. At each width, document and body scroll widths matched the viewport; no horizontal overflow was observed. Both pages reflowed at the two narrow widths.
+
+Keyboard checks confirmed visible focus on the reference page's focus example and a sequential focus path through its skip link, brand/navigation, search, select, textarea, buttons and link. In the Lab, the user moved to the view selector with Tab, activated Evaluate content with Enter, and restored Knowledge with Shift+Tab and Enter. The selected view changed in the accessibility tree.
+
+Scope: default Knowledge view and design reference only. Other filter states, Studio outputs, Governance layouts, loading/error/success states, screen-reader announcements and non-Chrome engines were not covered. No live model calls, edits, or tests were performed for this visual check.
 
 ## Historical evidence · December 3, 2026
 
@@ -30,7 +38,6 @@ Recommendation: close CL-01's original generation failure based on these two suc
 | Drew's Studio observation | The single-page brief succeeded; the four-page brief failed in the existing combined response-validation stage. | The exact failing condition; malformed JSON, truncated output and locally rejected citations are distinct causes. |
 | Synthetic validator reproductions | A valid plain-language citation accompanied unsupported account activity/transfer claims; a valid Errors citation accompanied unsupported recovery actions. Both passed the baseline validator locally. | Neither synthetic output was a live model response or a verbatim production quote. |
 | Live Studio endpoint, December 3, about 17:39 UTC | One request per exact brief listed below, using default context; both returned HTTP 502. A previous simple brief succeeded per Drew. | The failure stage or cause; the public message is shared by multiple failures, and matched Vercel logs were not available. Two observations are not a failure rate. |
-| Public surface inspection | Homepage, Lab, and case study all returned HTTP 200. | Studio provider success, parity with main, authenticated logs, preview readiness or complete accessibility verification. |
 
 ## v0.3.1 regression inputs
 
