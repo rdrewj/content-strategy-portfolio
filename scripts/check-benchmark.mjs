@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {applicable} from '../lab/engine.js';
 
 const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const schema = readJson('../evaluation/v0.5/case.schema.json');
 const dataset = readJson('../evaluation/v0.5/cases.json');
 const knowledge = readJson('../lab/standards.json');
-const records = new Set(knowledge.standards.map(record => record.id));
+const allRecords = [...knowledge.standards, ...knowledge.terminology, ...knowledge.components];
+const byId = new Map(allRecords.map(record => [record.id, record]));
 const caseShape = ['schema_version','case_id','case_status','scenario_type','knowledge_snapshot','task','context','facts','expected'];
 const scenarioTypes = ['ordinary','conflicting','missing','ambiguous'];
 const caseIds = new Set();
@@ -17,17 +19,20 @@ function hasUniqueStrings(value) {
 }
 function assertRecordIds(ids, label, caseId) {
   assert.ok(hasUniqueStrings(ids), `${caseId}: ${label} must be a unique string array`);
-  for (const id of ids) assert.ok(records.has(id), `${caseId}: unknown knowledge record ${id} in ${label}`);
+  for (const id of ids) assert.ok(byId.has(id), `${caseId}: unknown knowledge record ${id} in ${label}`);
 }
 function subset(left, right) {
   const rightSet = new Set(right);
   return left.every(value => rightSet.has(value));
 }
+function recordApplies(record, context) {
+  return applicable(record, {components:context.component, domains:context.domain, intents:context.intent});
+}
 
 assert.equal(schema.properties.schema_version.const, dataset.dataset_version.slice(0,3));
-assert.equal(dataset.status, 'draft', 'Corpus stays draft until its labels are reviewed and approved');
+assert.equal(dataset.status, 'approved', 'The retrieval benchmark requires a human-approved dataset');
 assert.ok(Array.isArray(dataset.cases), 'Dataset cases must be an array');
-assert.ok(dataset.cases.length >= 30 && dataset.cases.length <= 50, 'Expected 30–50 candidate cases');
+assert.ok(dataset.cases.length >= 30 && dataset.cases.length <= 50, 'Expected 30–50 approved cases');
 
 for (const item of dataset.cases) {
   const id = item.case_id;
@@ -36,7 +41,7 @@ for (const item of dataset.cases) {
   assert.ok(/^CL-EVAL-[0-9]{3}$/.test(id), `${id}: invalid case ID`);
   assert.ok(!caseIds.has(id), `Duplicate case ID: ${id}`);
   caseIds.add(id);
-  assert.ok(['draft','approved'].includes(item.case_status), `${id}: corpus cases must be draft or approved`);
+  assert.equal(item.case_status, 'approved', `${id}: every case in an approved dataset must be approved`);
   assert.ok(scenarioTypes.includes(item.scenario_type), `${id}: unknown scenario type`);
   counts[item.scenario_type] += 1;
   assert.ok(['retrieval','generation','combined'].includes(item.task?.mode), `${id}: invalid task mode`);
@@ -61,6 +66,11 @@ for (const item of dataset.cases) {
   assertRecordIds(retrieval.disallowed_record_ids, 'disallowed_record_ids', id);
   assert.ok(subset(retrieval.must_retrieve_record_ids, retrieval.relevant_record_ids), `${id}: required records must be relevant`);
   assert.ok(!retrieval.disallowed_record_ids.some(recordId => retrieval.relevant_record_ids.includes(recordId)), `${id}: disallowed records cannot also be relevant`);
+  for (const recordId of [...retrieval.relevant_record_ids, ...citations.allowed_record_ids]) {
+    const record = byId.get(recordId);
+    assert.equal(record.status, 'approved', `${id}: draft record ${recordId} cannot be labeled relevant or citation-allowed`);
+    assert.ok(recordApplies(record, item.context), `${id}: record ${recordId} is not applicable to this case context`);
+  }
   assertRecordIds(citations.allowed_record_ids, 'allowed citation IDs', id);
   assertRecordIds(citations.must_cite_record_ids, 'required citation IDs', id);
   assert.ok(subset(citations.allowed_record_ids, retrieval.relevant_record_ids), `${id}: allowed citation IDs must be relevant`);
@@ -77,5 +87,4 @@ for (const item of dataset.cases) {
 for (const type of scenarioTypes) assert.ok(counts[type] >= 6, `Need at least six ${type} cases`);
 for (const mode of ['retrieval','generation','combined']) assert.ok(modes.has(mode), `Corpus is missing ${mode} cases`);
 
-const approved = dataset.cases.filter(item => item.case_status === 'approved').length;
-console.log(`Benchmark corpus checks passed: ${dataset.cases.length} candidate cases; ${JSON.stringify(counts)}; ${approved} approved.`);
+console.log(`Approved benchmark checks passed: ${dataset.cases.length} cases; ${JSON.stringify(counts)}; dataset ${dataset.dataset_version}.`);
