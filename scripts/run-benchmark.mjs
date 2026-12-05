@@ -1,5 +1,5 @@
 import {readFileSync} from 'node:fs';
-import {applicable, retrieve} from '../lab/engine.js';
+import {retrieve} from '../lab/engine.js';
 
 const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const dataset = readJson('../evaluation/v0.5/cases.json');
