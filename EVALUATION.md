@@ -9,9 +9,18 @@ Source review is pinned to main `781927ec16ea239a06923930031772a037672aaf` (merg
 - Current-main [Quality checks](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47182967540) completed successfully. This reconciliation reviewed source and existing CI evidence; local checks were not rerun because this session has no checkout and shell GitHub DNS resolution failed.
 - #86’s local Chromium evidence covers control wrapping, keyboard activation, focus and native field contrast at 320, 375 and 1280 CSS px. It does not establish screen-reader speech or other browser-engine behavior.
 
-### Remaining v0.3.1 closure gate
+### Final live reliability spot checks · December 4, 2026 (Pacific)
 
-Run one Generate request for each exact single-page and four-page brief below on a deployment confirmed to contain #85 or later. Record deployment commit, model, settings, date, response status, page coverage, citation validity, review warnings and available usage counts. Drafts must not use authored answer substitution; unsupported specifics must be omitted or visibly flagged. If the result is withheld or fails, retain CL-01 and record the failure stage. Keep strict evaluation checks covered by controlled regressions. These two calls are spot checks, not a grounding or editorial quality benchmark. Paid calls require Drew’s approval; none were made during this reconciliation.
+Drew authorized exactly two live Generate calls. Vercel production `www.rdrewj.com` was confirmed READY on deployment `dpl_GaGqGnY8npKDHTnukMCUAbihAJfD`, commit `781927ec16ea239a06923930031772a037672aaf` (#86, including #85). Each exact original brief below was submitted once with `mode: generate` and `context: {}`. The source config requests `claude-sonnet-4-6`, 1,400 maximum output tokens, structured JSON and zero SDK retries. The public endpoint does not expose actual provider model metadata, usage counts or billing; those were not independently observed. No additional model calls or retries were made.
+
+| Brief | UTC request start | Result | Citations and review |
+| --- | --- | --- | --- |
+| Original single-page account summary | December 5, 05:53:21 UTC (December 4, 21:53 Pacific) | HTTP 200; headline and intro returned | 3 displayed citations, all matched approved non-governance records and versions in live knowledge JSON; citationStatus verified; reviewStatus unverified; product-assumption warning present. |
+| Original four-page brief | December 5, 05:53:38 UTC (December 4, 21:53 Pacific) | HTTP 200; headlines and intros for account summary, money transfer, watchlist and positions | 11 displayed citations, all matched approved non-governance records and versions; citationStatus partial; reviewStatus unverified; omitted-citation disclosure and product-assumption warning present. |
+
+Both responses contained empty findings lists and material review questions, without an authored-fallback source. The single-page draft invented account selection and recent activity; its review notes questioned those assumptions. The four-page draft invented linked accounts, settings, transfer interaction/confirmation and a watchlist path to trading. Review notes questioned several of these details but did not enumerate every unsupported claim. Both responses carried a general product-assumption warning. Review text also mentioned IDs outside the displayed validated citation list; citation validation does not sanitize every source-like reference in free text.
+
+Recommendation: close CL-01's original generation failure based on these two successful spot checks. The prototype returns drafts and visible uncertainty as intended, but it still needs human factual review. Carry CL-03 forward as a grounding limitation for v0.5 evaluation and v0.6 knowledge architecture. Do not present HTTP success or citation membership as factual correctness. These two observations are not a measured quality rate. UI rendering and browser accessibility were not retested here because browser control failed; calls used the live HTTP endpoint.
 
 ## Historical evidence · December 3, 2026
 
