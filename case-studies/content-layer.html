@@ -39,23 +39,23 @@
 <figure class="cs-artifact">
 <figcaption class="cs-artifact-label"><strong>Fig. 01</strong> — Current architecture</figcaption>
 <div class="cs-flow">
-<div class="cs-flow-step"><p class="cs-flow-step-title">Knowledge</p><p class="cs-flow-step-desc">A searchable JSON repository with stable IDs, rules, rationale, examples, applicability, and lifecycle metadata.</p></div>
-<div class="cs-flow-step"><p class="cs-flow-step-title">Evaluation</p><p class="cs-flow-step-desc">Three deterministic phrase checks that reference approved standards and explain potential issues.</p></div>
+<div class="cs-flow-step"><p class="cs-flow-step-title">Knowledge</p><p class="cs-flow-step-desc">A searchable JSON repository of fictional standards, terminology, and component guidance, with stable IDs, applicability, relationships, and lifecycle metadata.</p></div>
+<div class="cs-flow-step"><p class="cs-flow-step-title">Evaluation and AI Studio</p><p class="cs-flow-step-desc">A deterministic evaluator connects phrase findings to standards. An optional Claude-powered Studio drafts or evaluates copy using approved, applicable retrieved guidance, citations, and human-review notes.</p></div>
 <div class="cs-flow-step"><p class="cs-flow-step-title">Governance</p><p class="cs-flow-step-desc">A read-only view of ownership, approval status, versions, and review cadence.</p></div>
 </div>
-<figcaption class="cs-artifact-caption">The prototype separates the knowledge repository from the interface. The checks currently reference rule IDs but still define phrase patterns in application code.</figcaption>
+<figcaption class="cs-artifact-caption">Studio retrieval currently filters approved records by metadata; it does not use semantic or vector search. The deterministic evaluator's phrase patterns remain in application code.</figcaption>
 </figure>
-<p class="cs-body">The library contains 18 fictional financial-services standards across seven categories. Users can search and filter guidance, inspect individual rules, and try an evaluator that connects findings to specific standards. No proprietary employer materials are used.</p>
+<p class="cs-body">The library contains 18 fictional financial-services standards, three terminology records, and five component records. Users can search and filter guidance, inspect individual rules, and try an evaluator that connects findings to specific standards. No proprietary employer materials are used.</p>
 <hr class="cs-rule">
 <p class="cs-section-label">Design decisions</p>
 <h2 class="cs-h2">Make authority and limitations visible</h2>
 <p class="cs-body">The prototype distinguishes approved guidance from drafts, and deterministic checks from judgments that require human review. A phrase match is a signal to investigate, not proof of a violation. The absence of matches does not establish accessibility, accuracy, or regulatory compliance.</p>
-<p class="cs-body">The next architectural challenge is to move executable rule definitions into the knowledge model, represent exceptions and source authority, and make applicability explicit before introducing semantic evaluation.</p>
+<p class="cs-body">Studio citations identify retrieved guidance; they do not verify product facts. Live spot checks returned usable drafts but also invented product details, so the output requires human review. The current unsupported-claim check is a finite phrase check, not semantic fact verification.</p>
 <hr class="cs-rule">
 <p class="cs-section-label">Future direction</p>
 <h2 class="cs-h2">A shared content intelligence layer</h2>
-<p class="cs-body">The longer-term vision is a governed knowledge layer that design tools, copilots, and AI agents can query through APIs or the Model Context Protocol (MCP). Retrieval-augmented generation could supply relevant approved standards during generation and evaluation, with citations and human review. Version history, approvals, and exceptions would support ongoing stewardship.</p>
-<p class="cs-body">These are proposed capabilities, not implemented features. The current release makes no model calls and has no live approval workflow, MCP server, or retrieval-augmented generation.</p>
+<p class="cs-body">The current v0.3 prototype includes an optional AI Studio that sends a bounded brief and applicable retrieved guidance to Claude, then returns draft copy, validated citations to retrieved records, and review warnings. The browser-based knowledge library and deterministic evaluator work without the AI provider.</p>
+<p class="cs-body">Future work includes a versioned API and Model Context Protocol (MCP) integration, richer knowledge architecture and retrieval, and authenticated governance workflows for proposals, approvals, exceptions, and audit trails. These capabilities are planned; they are not part of the current release.</p>
 <hr class="cs-rule">
 <p class="cs-section-label">Explore the work</p>
 <h2 class="cs-h2">Try the prototype</h2>
