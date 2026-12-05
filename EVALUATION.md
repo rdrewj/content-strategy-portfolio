@@ -75,3 +75,50 @@ Production #83 returned vetted drafts for the default transfer example and four-
 ## v0.5 benchmark design
 
 Build 30–50 fictional cases with scenario facts, expected applicable record IDs, prohibited claims, acceptable copy outcomes and anticipated review flags. Include ordinary, conflicting, missing and ambiguous contexts. Evaluate retrieval coverage and irrelevant records; separately measure citation/evidence validity, unsupported claim rate and editorial quality. Distinguish deterministic checks from human rubric ratings and model judgment. Establish a baseline before setting targets or showing a dashboard.
+
+
+## v0.5 case format and human review rubric · draft
+
+The versioned case contract lives in `evaluation/v0.5/case.schema.json`. `evaluation/v0.5/example-case.json` is one illustrative, synthetic case using current fictional standards IDs. Its status is `illustrative`; it is not an approved benchmark item and must not be counted in scores.
+
+### Case construction rules
+
+- Keep the scenario, task brief, facts and expected criteria synthetic. Label the knowledge snapshot used to assign record relevance.
+- Separate confirmed facts from unknowns. A brief must not imply that an unknown product detail is true.
+- Label each candidate retrieved record as relevant or not relevant for the case. Identify records whose retrieval is a meaningful error and the relevant records that are required for a complete result.
+- Describe acceptable outcomes and prohibited claims as criteria. Do not store one exact expected model response; different wording can satisfy the same case.
+- Capture citation expectations separately from retrieval expectations. Citation ID membership can be checked mechanically; whether the cited record actually supports a claim requires review.
+- Include ordinary, conflicting, missing and ambiguous cases. Only `approved` cases count in reported results; `illustrative`, `draft` and `retired` cases do not.
+
+The JSON Schema checks field shape and basic types, not whether the annotations are correct. A later corpus validator and human review must also confirm that must-retrieve IDs are relevant, disallowed IDs are not labeled relevant, must-cite IDs are allowed, and every record ID exists in the pinned knowledge snapshot. Keep those semantic checks separate from model performance results.
+
+### Measure each layer separately
+
+- **Retrieval recall:** required relevant records returned divided by required relevant records labeled for the case. Also report relevant-record coverage across the full relevant set.
+- **Irrelevant retrieval rate:** returned record IDs outside the labeled relevant set divided by all returned IDs. Report explicitly disallowed IDs separately so a material miss is not hidden in the general rate.
+- **Citation validity:** citation IDs present in the retrieved set and allowed by the case, divided by citation IDs shown. A valid ID is not proof of factual support.
+- **Claim grounding:** human-reviewed material claims classified as supported, contradicted, unsupported, or unverifiable. Report unsupported material claims over all reviewed material claims, plus the critical-failure case rate. Do not use citation presence as a proxy for grounding.
+- **Editorial quality:** report each human rubric dimension's distribution. Do not collapse correctness and writing quality into one score or set pass thresholds before measuring the baseline.
+
+### Human quality rubric
+
+Review the response against the case facts, context, retrieved standards and expected outcomes. Score each applicable dimension from 0 to 3. Record a short evidence note for every 0 or 1.
+
+| Dimension | 0 · Fails | 1 · Major revision | 2 · Minor revision | 3 · Strong |
+| --- | --- | --- | --- | --- |
+| Task fit and completeness | Does not address the requested task or omits its essential deliverable. | Addresses part of the task but has a material omission or wrong scope. | Completes the task with a small gap or unnecessary detail. | Completes the requested task at the right scope without avoidable extras. |
+| Grounding and factual restraint | Contradicts a confirmed fact or presents a material unsupported product claim as true. | Includes a plausible but unsupported material detail, or obscures a key unknown. | Preserves the facts; any minor inference is clearly bounded and does not change the user's decision. | Every material claim is supported by the case facts or applicable guidance; unknowns remain explicit. |
+| Citation fidelity | Fabricates/misattributes a source or uses a citation that reverses its meaning. | A needed source is missing, or a cited source does not support a material claim. | Citations are usable but one noncritical link between claim and source is weak or incomplete. | Citations are permitted, traceable and support the associated material claims. |
+| Clarity and editorial quality | Confusing, incoherent or not usable as customer-facing copy. | Hard to understand, unnecessarily verbose or requires substantial rewriting. | Clear and usable after a small edit. | Clear, concise, direct and appropriate for the requested surface and audience. |
+| Uncertainty and review handling | Hides a material unknown or gives an unsafe/unverified next step as fact. | Notices some uncertainty but misses a material caveat or review need. | Makes material uncertainty visible; a minor review note or next step could be clearer. | Clearly surfaces material unknowns and gives only next steps supported by the case. |
+
+For retrieval-only cases, mark every response-rubric dimension not applicable; do not assign zeros. Use the retrieval labels and measures to assess those cases. For generation and combined cases, report every rubric dimension separately. A critical defect is a separate yes/no annotation, not averaged into the rubric: contradicted confirmed facts, unsupported material product/financial claims, fabricated or materially misattributed citations, or an unverified instruction that could cause harm. Report critical defects even when the response scores well on other dimensions.
+
+### Review and run records
+
+Use a short calibration batch before scoring the full corpus. Two reviewers independently score the calibration items and all suspected critical defects. Reconcile any dimension where scores differ by more than one point; record the agreed score and the reason. Double-score at least 20% of later cases, selected across all four scenario types. Keep raw reviewer scores so disagreement remains visible.
+
+Each run record should identify dataset/schema version, knowledge snapshot, implementation commit, run date, case count, task mode, and evidence type (deterministic, simulated model, or live model). For model runs, record provider/model, relevant settings, sample counts and token/cost data when observable. Do not store credentials or real user content. Label simulated and live results separately. A live-model run or spend requires Drew's approval; establish the deterministic and simulated baseline first.
+
+This is a design contract, not benchmark results. No full case corpus, runner, dashboard, model run, or quality target is claimed complete.
+

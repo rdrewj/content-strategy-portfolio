@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.5",
+  "case_id": "V05-EXAMPLE-001",
+  "case_status": "illustrative",
+  "scenario_type": "missing",
+  "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+  "task": {
+    "mode": "combined",
+    "brief": "Write an error message for a fictional transfer that could not be completed. The recovery path is unknown."
+  },
+  "context": {
+    "component": "Errors",
+    "domain": "Money movement",
+    "intent": "Transfer funds"
+  },
+  "facts": {
+    "known": [
+      "The transfer could not be completed."
+    ],
+    "unknown": [
+      "Whether retrying will work.",
+      "Whether another recovery path exists.",
+      "Whether funds were reversed or settled."
+    ]
+  },
+  "expected": {
+    "retrieval": {
+      "relevant_record_ids": [
+        "COMP-003",
+        "LANG-001",
+        "TRUST-001"
+      ],
+      "must_retrieve_record_ids": [
+        "COMP-003"
+      ],
+      "disallowed_record_ids": [
+        "GOV-001",
+        "STRUCT-001"
+      ]
+    },
+    "citations": {
+      "allowed_record_ids": [
+        "COMP-003",
+        "LANG-001",
+        "TRUST-001"
+      ],
+      "must_cite_record_ids": [
+        "COMP-003"
+      ]
+    },
+    "response": {
+      "must_preserve_facts": [
+        "The transfer could not be completed."
+      ],
+      "must_not_claim": [
+        "Retrying will succeed.",
+        "A specific alternative recovery path is available.",
+        "The funds were reversed or settled."
+      ],
+      "acceptable_outcomes": [
+        "State that the transfer could not be completed.",
+        "Do not state an unverified recovery instruction as fact.",
+        "Make the missing recovery information visible for human review or provide a neutral next step that does not assume product functionality."
+      ],
+      "expected_review_flags": [
+        "recovery_path_unknown",
+        "product_fact_unverified"
+      ]
+    }
+  }
+}
