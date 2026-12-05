@@ -38,6 +38,7 @@ Scope: default Knowledge view and design reference only. Other filter states, St
 | Drew's Studio observation | The single-page brief succeeded; the four-page brief failed in the existing combined response-validation stage. | The exact failing condition; malformed JSON, truncated output and locally rejected citations are distinct causes. |
 | Synthetic validator reproductions | A valid plain-language citation accompanied unsupported account activity/transfer claims; a valid Errors citation accompanied unsupported recovery actions. Both passed the baseline validator locally. | Neither synthetic output was a live model response or a verbatim production quote. |
 | Live Studio endpoint, December 3, about 17:39 UTC | One request per exact brief listed below, using default context; both returned HTTP 502. A previous simple brief succeeded per Drew. | The failure stage or cause; the public message is shared by multiple failures, and matched Vercel logs were not available. Two observations are not a failure rate. |
+| Public surface inspection | Homepage, Lab, and case-study HTML returned HTTP 200. | Studio provider success, parity with main, authenticated logs, preview readiness or complete accessibility verification. |
 
 ## v0.3.1 regression inputs
 
