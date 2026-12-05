@@ -2,6 +2,8 @@
 
 [rdrewj.com](https://www.rdrewj.com) is a static portfolio with a [Content Layer Lab](https://www.rdrewj.com/lab/), a fictional prototype of a governed enterprise content design system. Its library and deterministic evaluator work without AI; its optional Studio uses Claude with retrieved knowledge, citations and human review. CSX Audit and Copy Clinic are separate, retired prototypes whose APIs return HTTP 410 by default.
 
+**Current release:** v0.4 is the latest shipped milestone. v0.5 Evaluation is in progress: the repository contains 32 synthetic draft cases and a consistency checker in `pnpm check`; the cases are not approved or scored, and there is no measured quality baseline yet. See the [roadmap](ROADMAP.md) and [evaluation record](EVALUATION.md) for scope and evidence.
+
 ## Project record
 
 - [Roadmap](ROADMAP.md) · releases and exit criteria
