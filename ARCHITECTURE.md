@@ -1,6 +1,6 @@
 # Portfolio and Content Layer architecture
 
-Current implementation was reconciled against main `781927ec16ea239a06923930031772a037672aaf` (merged #86). Historical release behavior is recorded in [Evaluation](EVALUATION.md). Future systems are in the [roadmap](ROADMAP.md).
+Current implementation was reconciled against main `9e8557a44c404f5fae7335872ea1ac7348818073` (merged #93). Historical release behavior and evidence are recorded in [Evaluation](EVALUATION.md). Future systems are in the [roadmap](ROADMAP.md).
 
 ## Surfaces and data flows
 
@@ -33,6 +33,10 @@ In #83, if a generated draft passed model response and citation validation but f
 ## Plain-language drafting (merged #84–85)
 
 Drafting accepts product facts in ordinary prose. A structurally valid AI draft remains available when some details or citations cannot be verified. Only matching citations from the retrieved record set are shown; specific assumptions and questionable details are presented for review. A model draft is not confirmation of product facts. #84 removed the three known-example templates and hard draft rejection for fact and citation gaps. #85 withholds recognized conflicting wording and warns when review notes are incomplete. Evaluation is separate and still fails closed on invalid evidence or citations. Request bounds and daily limits remain unchanged. Client initialization precedes quota reservations; both quota gates reject explicit timeouts and invalid limiter results. Ambiguous reservation outcomes retain quota, and the SDK has zero retries. One provider call is made only after both gates allow it. These reservations count attempts, not confirmed billed calls.
+
+## Evaluation artifacts · v0.5 in progress
+
+The repository contains a versioned case schema, a review rubric, and 32 synthetic draft cases across ordinary, conflicting, missing and ambiguous contexts. `scripts/check-benchmark.mjs` checks corpus structure and references as part of `pnpm check`. These files are planning and validation artifacts: there is no benchmark runner, scored corpus, dashboard, approved case set or measured quality baseline yet. Case content is not part of the Lab runtime flow.
 
 ## Quality and release
 
