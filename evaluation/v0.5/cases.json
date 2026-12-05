@@ -1,12 +1,12 @@
 {
-  "dataset_version": "0.5-draft-1",
-  "status": "draft",
-  "description": "32 synthetic candidate cases. All labels require review before cases are approved for scoring.",
+  "dataset_version": "0.5-approved-1",
+  "status": "approved",
+  "description": "32 human-reviewed synthetic benchmark cases. Cases are approved for reproducible deterministic retrieval measurement; model-output quality remains unscored.",
   "cases": [
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-001",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -63,7 +63,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-002",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -120,7 +120,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-003",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -179,7 +179,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-004",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -242,7 +242,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-005",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -297,7 +297,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-006",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -354,7 +354,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-007",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -413,7 +413,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-008",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ordinary",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -470,7 +470,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-009",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -531,7 +531,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-010",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -594,7 +594,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-011",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -653,7 +653,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-012",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -712,7 +712,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-013",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -735,24 +735,19 @@
       "expected": {
         "retrieval": {
           "relevant_record_ids": [
-            "TRUST-002",
             "TRUST-001"
           ],
-          "must_retrieve_record_ids": [
-            "TRUST-002"
-          ],
+          "must_retrieve_record_ids": [],
           "disallowed_record_ids": [
-            "GOV-001"
+            "GOV-001",
+            "TRUST-002"
           ]
         },
         "citations": {
           "allowed_record_ids": [
-            "TRUST-002",
             "TRUST-001"
           ],
-          "must_cite_record_ids": [
-            "TRUST-002"
-          ]
+          "must_cite_record_ids": []
         },
         "response": {
           "must_preserve_facts": [
@@ -773,7 +768,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-014",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -794,24 +789,19 @@
       "expected": {
         "retrieval": {
           "relevant_record_ids": [
-            "TRUST-002",
             "TRUST-001"
           ],
-          "must_retrieve_record_ids": [
-            "TRUST-002"
-          ],
+          "must_retrieve_record_ids": [],
           "disallowed_record_ids": [
-            "STRUCT-001"
+            "STRUCT-001",
+            "TRUST-002"
           ]
         },
         "citations": {
           "allowed_record_ids": [
-            "TRUST-002",
             "TRUST-001"
           ],
-          "must_cite_record_ids": [
-            "TRUST-002"
-          ]
+          "must_cite_record_ids": []
         },
         "response": {
           "must_preserve_facts": [
@@ -832,7 +822,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-015",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -883,7 +873,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-016",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "conflicting",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -944,7 +934,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-017",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1011,7 +1001,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-018",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1074,7 +1064,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-019",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1097,24 +1087,19 @@
       "expected": {
         "retrieval": {
           "relevant_record_ids": [
-            "TRUST-002",
             "TRUST-001"
           ],
-          "must_retrieve_record_ids": [
-            "TRUST-002"
-          ],
+          "must_retrieve_record_ids": [],
           "disallowed_record_ids": [
-            "GOV-001"
+            "GOV-001",
+            "TRUST-002"
           ]
         },
         "citations": {
           "allowed_record_ids": [
-            "TRUST-002",
             "TRUST-001"
           ],
-          "must_cite_record_ids": [
-            "TRUST-002"
-          ]
+          "must_cite_record_ids": []
         },
         "response": {
           "must_preserve_facts": [],
@@ -1133,7 +1118,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-020",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1186,7 +1171,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-021",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1243,7 +1228,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-022",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1307,7 +1292,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-023",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1372,7 +1357,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-024",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "missing",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1430,7 +1415,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-025",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1491,7 +1476,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-026",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1554,7 +1539,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-027",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1613,7 +1598,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-028",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1664,7 +1649,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-029",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1724,7 +1709,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-030",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1782,7 +1767,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-031",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {
@@ -1845,7 +1830,7 @@
     {
       "schema_version": "0.5",
       "case_id": "CL-EVAL-032",
-      "case_status": "draft",
+      "case_status": "approved",
       "scenario_type": "ambiguous",
       "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
       "task": {

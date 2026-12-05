@@ -120,11 +120,24 @@ Use a short calibration batch before scoring the full corpus. Two reviewers inde
 
 Each run record should identify dataset/schema version, knowledge snapshot, implementation commit, run date, case count, task mode, and evidence type (deterministic, simulated model, or live model). For model runs, record provider/model, relevant settings, sample counts and token/cost data when observable. Do not store credentials or real user content. Label simulated and live results separately. A live-model run or spend requires Drew's approval; establish the deterministic and simulated baseline first.
 
-### Draft corpus status
+### Approved corpus and deterministic retrieval baseline
 
-`evaluation/v0.5/cases.json` now contains 32 synthetic candidate cases: eight each for ordinary, conflicting, missing and ambiguous contexts, spanning retrieval, generation and combined modes. All remain `draft` pending human review; none may be counted in benchmark results yet. Their relevance labels are pinned to the fictional knowledge snapshot in the dataset manifest.
+The dataset is `0.5-approved-1`: 32 synthetic cases, eight per scenario class. The product owner approved the cases for scoring after representative review and a complete structural, status and context-applicability audit. Labels are pinned to `rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3`; the standards file at that snapshot matches the current file.
 
-`scripts/check-benchmark.mjs` adds structural and semantic consistency checks to `pnpm check`: duplicate IDs, case/mode coverage, current record-ID references, required/relevant/disallowed relationships, citation-label relationships, known/unknown fact overlap and snapshot consistency. A direct parsed-data check against the schema and knowledge file passed for all 32 cases. PR #93 corrected three draft annotations; those corrections do not approve the affected cases. GitHub Actions Quality checks passed on the post-merge commit `9eb3d3e54b11a889b464c081740a0cab251dc082` (run [47494664290](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47494664290)), including `pnpm check`. Local `pnpm check` was not run separately because this workspace has no repository checkout.
+The audit found three cases (CL-EVAL-013, 014 and 019) that labeled draft record `TRUST-002` as relevant and required. The draft record remains excluded from runtime retrieval. Those labels were corrected: `TRUST-002` is now disallowed in those cases and is not an allowed citation. No approved case expects a draft record as relevant or citation evidence. The prior CL-EVAL-027 correction remains in place.
 
-This is a draft corpus, not benchmark results. No runner, dashboard, model run, approved case, or quality target is claimed complete.
+`scripts/check-benchmark.mjs` is part of `pnpm check`. It verifies case structure, approved status, unique IDs, scenario and task-mode coverage, label relationships, approved record status and applicability using the Lab's actual `applicable()` function. It rejects draft records in relevant or citation-allowed labels and does not include any gold response string.
 
+`scripts/run-benchmark.mjs` imports the Lab's actual `retrieve()` function. Run it with `pnpm benchmark:retrieval`; CI also runs it through `pnpm check`. It reports deterministic context-filter behavior, not a model response or semantic search. In this reference run:
+
+| Scenario | Cases | Relevant coverage | Required-record recall | Irrelevant retrieval |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary | 8 | 17/17 (100%) | 8/8 (100%) | 40/57 (70.2%) |
+| Conflicting | 8 | 16/16 (100%) | 6/6 (100%) | 33/49 (67.3%) |
+| Missing | 8 | 19/19 (100%) | 7/7 (100%) | 36/55 (65.5%) |
+| Ambiguous | 8 | 19/19 (100%) | 8/8 (100%) | 34/53 (64.2%) |
+| **Overall** | **32** | **71/71 (100%)** | **29/29 (100%)** | **143/214 (66.8%)** |
+
+No disallowed records were returned. The high irrelevant rate reflects the current metadata filter's broad result set; it is recorded as a baseline, not treated as a passing target. GitHub Actions Quality checks passed on the PR merge commit `63cad2af6c5441eb51b387735aa82ccb0cc787e9` (run [47501632750](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47501632750)). The workflow ran `pnpm check`, reproduced these figures through the actual Lab retrieval function, passed the existing synthetic API regressions, and found no high-severity dependency vulnerabilities. No live model call was made.
+
+This baseline does not measure citations in generated output, unsupported-claim coverage, editorial quality, simulated model behavior or live model behavior. The response rubric above still requires scored outputs. Do not claim v0.5 is fully complete until the remaining measures are explicitly deferred or the required outputs are scored. Any live-model run or spend requires Drew's explicit approval. Local `pnpm check` was not run because this workspace has no repository checkout; GitHub Actions is the validation path.
