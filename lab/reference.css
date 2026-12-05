@@ -1,20 +1,3 @@
-:root {
-  --paper: var(--color-canvas);
-  --paper2: var(--color-surface-inset);
-  --ink: var(--color-ink);
-  --muted: var(--color-ink-muted);
-  --rule: var(--color-border);
-  --rust: var(--color-accent);
-  --green: var(--color-success);
-  --control-edge: var(--color-control-edge);
-  --focus-ring: var(--color-focus);
-  --sans: var(--font-body);
-  --display: var(--font-display);
-  --mono: var(--font-mono);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--color-canvas);color:var(--color-ink);font:400 1rem/1.65 var(--font-body)}
 
 .reference-shell{max-width:var(--width-app);margin:auto;padding:clamp(1rem,4vw,3rem)}
 .reference-shell h1,.reference-shell h2,.reference-shell h3{font-family:var(--font-display);color:var(--color-ink);line-height:1.2}
