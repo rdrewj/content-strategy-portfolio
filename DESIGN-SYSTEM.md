@@ -35,3 +35,10 @@ Lab fields share `--control-edge` (#58616a), including the native Studio task se
 - Keep navigation, footer, button, link, card and form treatments consistent. Include default, hover, focus, disabled, loading, error, empty and success examples where relevant.
 - Check keyboard order and visible focus, semantic labels, status announcements, contrast, no unintended horizontal overflow, readable reflow and no dependence on color alone.
 - Keep the browser reference and this file aligned with shipped code. Record verification width, surface and known exceptions.
+
+
+## Shared foundations and reference · v0.4 phase 2
+
+PR #89 adds semantic roles in `assets/tokens.css`, maps the portfolio editorial layer and Lab to those roles, aligns Lab display typography, and publishes `/lab/design-system.html` as a living browser reference. The Lab keeps its separate application layouts and context controls.
+
+The protected Vercel preview returned HTTP 200 for the Lab, reference page, shared token sheet, and relevant CSS resources. Calculated text-to-surface contrast is 6.03:1 and 5.60:1 for control edges on the canvas and inset surfaces, and 7.34:1 and 6.82:1 for the focus ring. Rendered keyboard and viewport checks remain pending; this phase is not complete until those checks are recorded.
