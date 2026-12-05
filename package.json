@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-site.mjs && node scripts/check-content-layer.mjs && node scripts/check-benchmark.mjs && node scripts/run-benchmark.mjs",
-    "benchmark:retrieval": "node scripts/run-benchmark.mjs"
+    "check": "node scripts/check-site.mjs && node scripts/check-content-layer.mjs && node scripts/check-benchmark.mjs && node scripts/run-benchmark.mjs && node --test scripts/evaluate-responses.test.mjs",
+    "benchmark:retrieval": "node scripts/run-benchmark.mjs",
+    "benchmark:responses": "node scripts/evaluate-responses.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
