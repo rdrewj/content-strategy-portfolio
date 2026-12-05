@@ -28,7 +28,7 @@ The Studio requests Claude’s [structured JSON format](https://platform.claude.
 
 ## Vetted starting-point drafts (#83, historical)
 
-In #83, if a generated draft passed model response and citation validation but failed the product-fact check, the Studio could return an independently authored neutral draft for one of three recognized fictional briefs. The fallback must match the brief and scenario, use current approved guidance, and pass the same local checks. It does not reuse any portion of the rejected draft or make a second provider call. The response identifies the source explicitly. Other failures and unrecognized briefs do not use the fallback.
+In #83, if a generated draft passed model response and citation validation but failed the product-fact check, the Studio could return an independently authored neutral draft for one of three recognized fictional briefs. The fallback required a matching brief and scenario, current approved guidance and the same local checks. It reused no portion of the rejected draft and made no second provider call. Its source was explicitly identified. #84 removed this behavior; current generation has no authored fallback substitution.
 
 ## Plain-language drafting (merged #84–85)
 
