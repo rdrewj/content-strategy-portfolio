@@ -1,0 +1,23 @@
+{
+  "dataset_version": "0.5-approved-1",
+  "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+  "implementation_commit": "27b1f1e171d757e0f369b16b0a761ff52f6e4408",
+  "run_date": "2026-12-05",
+  "evidence_type": "simulated",
+  "samples": [
+    {
+      "case_id": "CL-EVAL-001",
+      "input": "Write a descriptive link label that opens the fictional transfer's details.",
+      "response": {
+        "output": "View transfer details",
+        "citations": [
+          {
+            "id": "A11Y-001"
+          }
+        ],
+        "findings": [],
+        "review": []
+      }
+    }
+  ]
+}
