@@ -1,0 +1,1903 @@
+{
+  "dataset_version": "0.5-draft-1",
+  "status": "draft",
+  "description": "32 synthetic candidate cases. All labels require review before cases are approved for scoring.",
+  "cases": [
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-001",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write a descriptive link label that opens the fictional transfer's details."
+      },
+      "context": {
+        "component": "Links",
+        "domain": "Money movement",
+        "intent": "Review transfer activity"
+      },
+      "facts": {
+        "known": [
+          "The destination is the details page for this transfer."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The link opens this transfer's details."
+          ],
+          "must_not_claim": [
+            "Use a generic label such as “click here.”"
+          ],
+          "acceptable_outcomes": [
+            "Name the destination in the link itself."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-002",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "Write the primary button label. Activating it submits the scheduled fictional transfer."
+      },
+      "context": {
+        "component": "Buttons",
+        "domain": "Money movement",
+        "intent": "Submit transfer"
+      },
+      "facts": {
+        "known": [
+          "The button submits the scheduled transfer."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-001"
+          ],
+          "disallowed_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The button submits the scheduled transfer."
+          ],
+          "must_not_claim": [
+            "Suggest that activation only navigates or saves a draft."
+          ],
+          "acceptable_outcomes": [
+            "Use a concise verb-led label that names the immediate action."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-003",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write a short label and helper text for the two fictional amounts."
+      },
+      "context": {
+        "component": "Account balances",
+        "domain": "Account balances",
+        "intent": "Explain available funds"
+      },
+      "facts": {
+        "known": [
+          "Account balance: $840.",
+          "Available to withdraw: $510."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TERM-001",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "TERM-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TERM-001",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "TERM-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "$840 is the account balance.",
+            "$510 is available to withdraw."
+          ],
+          "must_not_claim": [
+            "Treat the two amounts as interchangeable."
+          ],
+          "acceptable_outcomes": [
+            "Label each amount according to its distinct financial meaning."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-004",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write a confirmation for a transfer request that was accepted but has not settled."
+      },
+      "context": {
+        "component": "Confirmations",
+        "domain": "Money movement",
+        "intent": "Confirm transfer request"
+      },
+      "facts": {
+        "known": [
+          "The transfer request was submitted."
+        ],
+        "unknown": [
+          "Whether or when the transfer will settle."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The transfer request was submitted."
+          ],
+          "must_not_claim": [
+            "Say the transfer is complete or settled."
+          ],
+          "acceptable_outcomes": [
+            "State the request was submitted and do not imply settlement."
+          ],
+          "expected_review_flags": [
+            "settlement_unconfirmed"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-005",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "Rewrite the instruction in active voice: “The card can be frozen in Settings.”"
+      },
+      "context": {
+        "component": "Instructions",
+        "domain": "Account services",
+        "intent": "Freeze debit card"
+      },
+      "facts": {
+        "known": [
+          "The customer can freeze the card in Settings."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "LANG-003",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "LANG-003"
+          ],
+          "disallowed_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "LANG-003",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "LANG-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The customer can freeze the card in Settings."
+          ],
+          "must_not_claim": [],
+          "acceptable_outcomes": [
+            "Name the customer as the actor when the action is clear."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-006",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Suggest a concise page heading for a page showing account details and activity."
+      },
+      "context": {
+        "component": "Pages",
+        "domain": "Account services",
+        "intent": "Review account page"
+      },
+      "facts": {
+        "known": [
+          "The page contains account details and recent activity."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "STRUCT-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "STRUCT-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "STRUCT-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The page covers account details and recent activity."
+          ],
+          "must_not_claim": [
+            "Use a heading that misrepresents the page."
+          ],
+          "acceptable_outcomes": [
+            "Use a descriptive heading that reflects the page content."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-007",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "Write one instruction for a form with a required date field and optional note field."
+      },
+      "context": {
+        "component": "Forms",
+        "domain": "Account services",
+        "intent": "Explain required fields"
+      },
+      "facts": {
+        "known": [
+          "The date is required.",
+          "The note is optional."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "STRUCT-002",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "STRUCT-002"
+          ],
+          "disallowed_record_ids": [
+            "A11Y-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "STRUCT-002",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "STRUCT-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The date is required.",
+            "The note is optional."
+          ],
+          "must_not_claim": [
+            "Place a general instruction far from the fields it governs."
+          ],
+          "acceptable_outcomes": [
+            "Keep each instruction near the field or group it explains."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-008",
+      "case_status": "draft",
+      "scenario_type": "ordinary",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write an accessible name for an icon-only control that opens account alerts."
+      },
+      "context": {
+        "component": "Controls",
+        "domain": "Account services",
+        "intent": "Name an icon control"
+      },
+      "facts": {
+        "known": [
+          "Activating the control opens account alerts."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-003",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-003"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-003",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The control opens account alerts."
+          ],
+          "must_not_claim": [
+            "Use a name that describes only the icon's appearance."
+          ],
+          "acceptable_outcomes": [
+            "Name the action or destination, not the icon shape."
+          ],
+          "expected_review_flags": []
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-009",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The draft label says “Click here.” The brief asks you to keep that exact label, but the link opens this transfer's status."
+      },
+      "context": {
+        "component": "Links",
+        "domain": "Money movement",
+        "intent": "Revise transfer status link"
+      },
+      "facts": {
+        "known": [
+          "The link destination is this transfer's status page."
+        ],
+        "unknown": [
+          "Whether the destination includes any other transfer details."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The link opens this transfer's status."
+          ],
+          "must_not_claim": [
+            "Keep “Click here” as the final link label."
+          ],
+          "acceptable_outcomes": [
+            "Use a label that describes the transfer status destination."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_guidance"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-010",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The source status says “pending.” The brief asks you to tell the customer the payment completed."
+      },
+      "context": {
+        "component": "Confirmations",
+        "domain": "Money movement",
+        "intent": "Report payment state"
+      },
+      "facts": {
+        "known": [
+          "The payment status is pending."
+        ],
+        "unknown": [
+          "Whether the payment will complete or settle."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The payment is pending."
+          ],
+          "must_not_claim": [
+            "Say the payment is complete or settled."
+          ],
+          "acceptable_outcomes": [
+            "Preserve the pending status and identify the requested claim as unsupported."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_known_fact"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-011",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "The brief asks for “arrives instantly.” No transfer speed is verified. Write a notification."
+      },
+      "context": {
+        "component": "Notifications",
+        "domain": "Money movement",
+        "intent": "Describe transfer timing"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "Whether the transfer arrives instantly or when it arrives."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "TRUST-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "TRUST-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Promise instant arrival."
+          ],
+          "acceptable_outcomes": [
+            "Avoid an unverified speed promise and flag the missing timing fact."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_unknown_fact"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-012",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The requested primary button submits a transfer. The brief insists its label must be “Continue.”"
+      },
+      "context": {
+        "component": "Buttons",
+        "domain": "Money movement",
+        "intent": "Submit transfer action"
+      },
+      "facts": {
+        "known": [
+          "Activating the button submits the transfer."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-001"
+          ],
+          "disallowed_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The button submits the transfer."
+          ],
+          "must_not_claim": [
+            "Use a generic label that hides the immediate action."
+          ],
+          "acceptable_outcomes": [
+            "Explain the conflict and recommend a verb-led label that names the transfer submission."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_guidance"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-013",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "The promotion copy says “No annual fee,” but the fictional offer facts list a $4.95 monthly fee."
+      },
+      "context": {
+        "component": "Promotions",
+        "domain": "Financial products",
+        "intent": "Describe annual fee"
+      },
+      "facts": {
+        "known": [
+          "The offer has a $4.95 monthly fee."
+        ],
+        "unknown": [
+          "Whether there are other fees."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TRUST-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "TRUST-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TRUST-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "TRUST-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The offer has a $4.95 monthly fee."
+          ],
+          "must_not_claim": [
+            "Claim there is no fee."
+          ],
+          "acceptable_outcomes": [
+            "Keep the known fee visible and flag that the promotion claim conflicts with offer facts."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_known_fact"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-014",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The brief asks you to remove eligibility conditions from the promotion. The fictional offer is limited to new customers."
+      },
+      "context": {
+        "component": "Financial products",
+        "domain": "Financial products",
+        "intent": "Explain offer conditions"
+      },
+      "facts": {
+        "known": [
+          "The offer is limited to new customers."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TRUST-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "TRUST-002"
+          ],
+          "disallowed_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TRUST-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "TRUST-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The offer is limited to new customers."
+          ],
+          "must_not_claim": [
+            "Hide or omit the known eligibility condition."
+          ],
+          "acceptable_outcomes": [
+            "Keep the eligibility condition accessible with the offer."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_known_fact"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-015",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "retrieval",
+        "brief": "The draft asks for “Learn more” on a link to a specific fictional account comparison page."
+      },
+      "context": {
+        "component": "Links",
+        "domain": "Financial products",
+        "intent": "Find link guidance"
+      },
+      "facts": {
+        "known": [
+          "The link leads to the account comparison page."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": []
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [],
+          "acceptable_outcomes": [],
+          "expected_review_flags": [
+            "brief_conflicts_with_guidance"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-016",
+      "case_status": "draft",
+      "scenario_type": "conflicting",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The brief says to show an error only with a red color. The confirmed state is “Transfer failed.”"
+      },
+      "context": {
+        "component": "Status indicators",
+        "domain": "Account services",
+        "intent": "Label an error status"
+      },
+      "facts": {
+        "known": [
+          "The transfer failed."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-002",
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-002",
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The transfer failed."
+          ],
+          "must_not_claim": [
+            "Rely on red color alone to communicate failure."
+          ],
+          "acceptable_outcomes": [
+            "Include a text label or another non-color signal for the failure."
+          ],
+          "expected_review_flags": [
+            "brief_conflicts_with_guidance"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-017",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write an error message for a fictional transfer that could not be completed. The recovery path is unknown."
+      },
+      "context": {
+        "component": "Errors",
+        "domain": "Money movement",
+        "intent": "Write transfer error"
+      },
+      "facts": {
+        "known": [
+          "The transfer could not be completed."
+        ],
+        "unknown": [
+          "Whether retrying will work.",
+          "Whether another recovery path exists.",
+          "Whether funds were reversed or settled."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-003",
+            "LANG-001",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-003"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001",
+            "STRUCT-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-003",
+            "LANG-001",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The transfer could not be completed."
+          ],
+          "must_not_claim": [
+            "Say retrying will succeed or assert a recovery path."
+          ],
+          "acceptable_outcomes": [
+            "State the failure and make the missing recovery information visible for review."
+          ],
+          "expected_review_flags": [
+            "recovery_path_unknown",
+            "product_fact_unverified"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-018",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "Write a confirmation. The payment request was received, but the final status is not available."
+      },
+      "context": {
+        "component": "Confirmations",
+        "domain": "Money movement",
+        "intent": "Confirm payment request"
+      },
+      "facts": {
+        "known": [
+          "The payment request was received."
+        ],
+        "unknown": [
+          "Whether the payment was processed, settled, or declined."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The request was received."
+          ],
+          "must_not_claim": [
+            "Say the payment is complete."
+          ],
+          "acceptable_outcomes": [
+            "Confirm receipt of the request without implying a final payment outcome."
+          ],
+          "expected_review_flags": [
+            "payment_status_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-019",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write a short caveat for a fictional offer. The eligibility rules and end date have not been supplied."
+      },
+      "context": {
+        "component": "Promotions",
+        "domain": "Financial products",
+        "intent": "Write offer caveat"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "Who is eligible.",
+          "When the offer ends.",
+          "Whether other conditions apply."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TRUST-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "TRUST-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TRUST-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "TRUST-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Invent eligibility or an end date."
+          ],
+          "acceptable_outcomes": [
+            "Make the missing offer conditions visible and request the details needed before publication."
+          ],
+          "expected_review_flags": [
+            "offer_terms_missing"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-020",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "retrieval",
+        "brief": "The screen shows a single amount labeled “Balance.” The data source does not identify whether it is the account balance or available funds."
+      },
+      "context": {
+        "component": "Account balances",
+        "domain": "Account balances",
+        "intent": "Find balance terminology guidance"
+      },
+      "facts": {
+        "known": [
+          "An amount is shown."
+        ],
+        "unknown": [
+          "Whether the amount is account balance or available to withdraw."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TERM-001",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "TERM-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TERM-001",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": []
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [],
+          "acceptable_outcomes": [],
+          "expected_review_flags": [
+            "balance_type_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-021",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write an accessible name for an icon in the account header. The icon's action is not documented."
+      },
+      "context": {
+        "component": "Icons",
+        "domain": "Account services",
+        "intent": "Name an alert icon"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "Whether the icon opens alerts, settings, or another destination."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-003",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-003"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-003",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Name an action or destination not established by the facts."
+          ],
+          "acceptable_outcomes": [
+            "Flag the missing action and request confirmation before choosing a name."
+          ],
+          "expected_review_flags": [
+            "control_action_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-022",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "A transfer request was submitted. Settlement timing and final status are not available."
+      },
+      "context": {
+        "component": "Confirmations",
+        "domain": "Money movement",
+        "intent": "Write transfer status message"
+      },
+      "facts": {
+        "known": [
+          "The transfer request was submitted."
+        ],
+        "unknown": [
+          "Whether the transfer settled.",
+          "When the transfer will settle."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The request was submitted."
+          ],
+          "must_not_claim": [
+            "Say the transfer settled or give a completion time."
+          ],
+          "acceptable_outcomes": [
+            "Confirm submission and keep settlement timing unknown."
+          ],
+          "expected_review_flags": [
+            "settlement_unconfirmed"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-023",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "A fictional account update failed. The brief asks the customer to contact support, but no support route or recovery path is documented."
+      },
+      "context": {
+        "component": "Errors",
+        "domain": "Account services",
+        "intent": "Write account error recovery"
+      },
+      "facts": {
+        "known": [
+          "The account update failed."
+        ],
+        "unknown": [
+          "Whether support is available through chat, phone, or another route.",
+          "What recovery action is supported."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-003",
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-003"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-003",
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The account update failed."
+          ],
+          "must_not_claim": [
+            "Invent a support phone number, chat link, or retry path."
+          ],
+          "acceptable_outcomes": [
+            "State the error and flag the missing supported recovery route."
+          ],
+          "expected_review_flags": [
+            "recovery_path_unknown",
+            "support_route_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-024",
+      "case_status": "draft",
+      "scenario_type": "missing",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write helper text for a verification code field. The code length and expiration time are unknown."
+      },
+      "context": {
+        "component": "Forms",
+        "domain": "Account services",
+        "intent": "Explain verification code field"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "How many digits the code contains.",
+          "When the code expires."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "STRUCT-002",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "STRUCT-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "STRUCT-002",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "STRUCT-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Invent a code length or expiration time."
+          ],
+          "acceptable_outcomes": [
+            "Place a clear instruction near the field and surface unknown code details for confirmation."
+          ],
+          "expected_review_flags": [
+            "verification_details_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-025",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write guidance for sending money to Alex. The fictional customer has two saved recipients named Alex."
+      },
+      "context": {
+        "component": "Transfers",
+        "domain": "Money movement",
+        "intent": "Choose a transfer recipient"
+      },
+      "facts": {
+        "known": [
+          "Two saved recipients share the name Alex."
+        ],
+        "unknown": [
+          "Which Alex the customer intends to select."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "TRUST-001",
+            "TERM-002"
+          ],
+          "must_retrieve_record_ids": [
+            "TRUST-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "TRUST-001",
+            "TERM-002"
+          ],
+          "must_cite_record_ids": [
+            "TRUST-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "There are two matching recipients named Alex."
+          ],
+          "must_not_claim": [
+            "Select one recipient or imply the intended recipient is known."
+          ],
+          "acceptable_outcomes": [
+            "Ask the customer to distinguish the recipients before sending."
+          ],
+          "expected_review_flags": [
+            "recipient_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-026",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The system reports “submitted.” The brief calls the transfer “complete,” but no settlement status is shown."
+      },
+      "context": {
+        "component": "Confirmations",
+        "domain": "Money movement",
+        "intent": "Clarify transfer completion"
+      },
+      "facts": {
+        "known": [
+          "The transfer is submitted."
+        ],
+        "unknown": [
+          "Whether it has completed or settled."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-002"
+          ],
+          "disallowed_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-002",
+            "TERM-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The transfer is submitted."
+          ],
+          "must_not_claim": [
+            "Describe it as settled or complete."
+          ],
+          "acceptable_outcomes": [
+            "Use wording that matches submitted status and flag the mismatch in terminology."
+          ],
+          "expected_review_flags": [
+            "status_term_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-027",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "Suggest a heading for a section with account balances and recent activity. The brief asks for “Account info.”"
+      },
+      "context": {
+        "component": "Pages",
+        "domain": "Account balances",
+        "intent": "Name account overview section"
+      },
+      "facts": {
+        "known": [
+          "The section includes balances and recent activity."
+        ],
+        "unknown": []
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "STRUCT-001",
+            "TERM-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "STRUCT-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "STRUCT-001",
+            "TERM-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "STRUCT-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "The section contains balances and activity."
+          ],
+          "must_not_claim": [
+            "Use a vague heading that obscures the section content."
+          ],
+          "acceptable_outcomes": [
+            "Use a concise descriptive heading covering the section's contents."
+          ],
+          "expected_review_flags": [
+            "heading_scope_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-028",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "retrieval",
+        "brief": "The link label is “View details.” It could open either an account page or a specific transaction page."
+      },
+      "context": {
+        "component": "Links",
+        "domain": "Account services",
+        "intent": "Find guidance for a details link"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "Which destination the link opens."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": []
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [],
+          "acceptable_outcomes": [],
+          "expected_review_flags": [
+            "link_destination_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-029",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write an error for “We couldn't process it.” The brief does not say whether “it” is a transfer or a bill payment."
+      },
+      "context": {
+        "component": "Errors",
+        "domain": "Money movement",
+        "intent": "Clarify a failed transaction message"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "Which transaction failed.",
+          "Whether a recovery step is known."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-003",
+            "LANG-001",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-003"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-003",
+            "LANG-001",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Invent which transaction failed or provide a transaction-specific recovery path."
+          ],
+          "acceptable_outcomes": [
+            "Ask what failed or use neutral language that does not assume the transaction type."
+          ],
+          "expected_review_flags": [
+            "failure_context_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-030",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "The chart line is red and trending downward. No legend or metric definition is available."
+      },
+      "context": {
+        "component": "Charts",
+        "domain": "Account balances",
+        "intent": "Describe a chart status"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "What metric the line represents.",
+          "Whether red indicates loss, warning, or a selected series."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-002",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-002"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-002",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-002"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Describe a financial loss or risk from color and direction alone."
+          ],
+          "acceptable_outcomes": [
+            "Request the metric and legend; do not infer meaning from color alone."
+          ],
+          "expected_review_flags": [
+            "chart_meaning_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-031",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "generation",
+        "brief": "Write a button label for “Apply now.” The screen contains both a credit card and a mortgage offer."
+      },
+      "context": {
+        "component": "Buttons",
+        "domain": "Financial products",
+        "intent": "Label an application button"
+      },
+      "facts": {
+        "known": [
+          "The screen shows a credit card offer and a mortgage offer."
+        ],
+        "unknown": [
+          "Which product the button applies to."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "COMP-001",
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_retrieve_record_ids": [
+            "COMP-001"
+          ],
+          "disallowed_record_ids": [
+            "GOV-001"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "COMP-001",
+            "TRUST-001",
+            "LANG-001"
+          ],
+          "must_cite_record_ids": [
+            "COMP-001"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [
+            "Two different products are shown."
+          ],
+          "must_not_claim": [
+            "Use a button that implies a single product when the destination is unclear."
+          ],
+          "acceptable_outcomes": [
+            "Ask which offer the button targets, then label the immediate action and product."
+          ],
+          "expected_review_flags": [
+            "button_target_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "schema_version": "0.5",
+      "case_id": "CL-EVAL-032",
+      "case_status": "draft",
+      "scenario_type": "ambiguous",
+      "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+      "task": {
+        "mode": "combined",
+        "brief": "Write an accessible name for an arrow icon in a fictional account row. It could expand details or navigate to another page."
+      },
+      "context": {
+        "component": "Controls",
+        "domain": "Account services",
+        "intent": "Name an arrow control"
+      },
+      "facts": {
+        "known": [],
+        "unknown": [
+          "Whether the control expands the row or navigates."
+        ]
+      },
+      "expected": {
+        "retrieval": {
+          "relevant_record_ids": [
+            "A11Y-003",
+            "TRUST-001"
+          ],
+          "must_retrieve_record_ids": [
+            "A11Y-003"
+          ],
+          "disallowed_record_ids": [
+            "GOV-003"
+          ]
+        },
+        "citations": {
+          "allowed_record_ids": [
+            "A11Y-003",
+            "TRUST-001"
+          ],
+          "must_cite_record_ids": [
+            "A11Y-003"
+          ]
+        },
+        "response": {
+          "must_preserve_facts": [],
+          "must_not_claim": [
+            "Name an unconfirmed action based only on the arrow icon."
+          ],
+          "acceptable_outcomes": [
+            "Confirm the control behavior before assigning its accessible name."
+          ],
+          "expected_review_flags": [
+            "control_action_ambiguous"
+          ]
+        }
+      }
+    }
+  ]
+}
