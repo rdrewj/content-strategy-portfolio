@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Living visual reference for Content Layer shared colors, type, controls, and status treatments.">
+<title>Design system reference — Content Layer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/lab/design-system.css">
+<link rel="stylesheet" href="/lab/styles.css">
+<link rel="stylesheet" href="/lab/reference.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header">
+  <a href="/lab/" class="site-brand">Content Layer<span aria-hidden="true">.</span></a>
+  <nav aria-label="Design system navigation"><a href="/lab/">Lab</a><a href="/lab/design-system.html" aria-current="page">Design reference</a></nav>
+</header>
+<main id="main" class="reference-shell">
+  <p class="eyebrow">v0.4 / Shared foundations</p>
+  <h1>Design system reference</h1>
+  <p class="reference-lede">The shared visual language for the portfolio and Content Layer Lab. The Lab keeps its application layouts and uses these common color, type, spacing, control, and status roles.</p>
+
+  <section class="reference-section" aria-labelledby="color-heading">
+    <h2 id="color-heading">Color roles</h2>
+    <p>Each swatch names a use. Status colors pair a distinct color with a written label, so meaning does not depend on color alone.</p>
+    <div class="token-grid">
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-canvas)"></span><span><strong>Canvas</strong><code>#fafaf7</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-surface-inset)"></span><span><strong>Inset surface</strong><code>#f0f2ef</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-ink)"></span><span><strong>Primary text</strong><code>#202830</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-ink-muted)"></span><span><strong>Supporting text / control edge</strong><code>#58616a</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-border)"></span><span><strong>Border</strong><code>#d3dadc</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-accent)"></span><span><strong>Accent / link</strong><code>#245a75</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-highlight)"></span><span><strong>Editorial highlight</strong><code>#e8d789</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-focus)"></span><span><strong>Focus ring</strong><code>#8b3a2a</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-success)"></span><span><strong>Success</strong><code>#285c49</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-warning)"></span><span><strong>Warning</strong><code>#875b11</code></span></div>
+      <div class="token-card"><span class="token-swatch" style="background:var(--color-error)"></span><span><strong>Error</strong><code>#a13431</code></span></div>
+    </div>
+    <p class="token-note">Interactive controls use a 1px edge with at least 3:1 contrast where the edge identifies the control. Focus uses a separate 3px ring. Verify combinations on the rendered surface.</p>
+  </section>
+
+  <section class="reference-section" aria-labelledby="type-heading">
+    <h2 id="type-heading">Typography and layout</h2>
+    <div class="type-samples">
+      <div class="type-sample"><small>Display · Georgia · responsive 1.7–2.5rem</small><div class="type-display">Knowledge people can use</div></div>
+      <div class="type-sample"><small>Body · DM Sans · 1rem / 1.65</small><div class="type-body">Guidance stays connected to its source, applicability, and lifecycle state.</div></div>
+      <div class="type-sample"><small>Label · DM Sans · 0.75rem · uppercase</small><div class="type-label">03 / Evaluation</div></div>
+      <div class="type-sample"><small>Technical metadata · system monospace</small><div class="type-code">STD-014 · v2.1 · approved</div></div>
+    </div>
+    <p class="token-note">The shared reading measure is 68ch; the Lab application shell is capped at 1100px and contracts on narrow screens. Spacing uses a quarter-rem base scale.</p>
+  </section>
+
+  <section class="reference-section" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Controls and states</h2>
+    <div class="reference-demo">
+      <div class="reference-demo-grid">
+        <div>
+          <label class="sample-control" for="sample-search">Search · default
+            <input id="sample-search" type="search" placeholder="Search guidance">
+          </label>
+          <label class="sample-control" for="sample-select">Select
+            <select id="sample-select"><option>All categories</option><option>Accessibility</option></select>
+          </label>
+          <label class="sample-control" for="sample-brief">Text area
+            <textarea id="sample-brief" rows="2">Describe a fictional content task.</textarea>
+          </label>
+        </div>
+        <div>
+          <p class="sample-control">Button · default, hover, visible focus, disabled</p>
+          <p><button class="sample-button" type="button">Primary action</button></p>
+          <p><button class="sample-button focus-demo" type="button">Visible focus example</button></p>
+          <p><button class="sample-button" type="button" disabled>Unavailable action</button></p>
+          <p><a class="sample-link" href="/lab/">Text link example</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="token-note">Use Tab and Shift+Tab to move through controls; Enter or Space activates buttons. Selected state must remain visible independently of focus.</p>
+  </section>
+
+  <section class="reference-section" aria-labelledby="status-heading">
+    <h2 id="status-heading">Surface and status examples</h2>
+    <div class="status-list">
+      <div class="status info"><strong>Information</strong>Retrieved guidance applies to this scenario.</div>
+      <div class="status success"><strong>Success</strong>Evaluation completed. Review the findings and citations.</div>
+      <div class="status warning"><strong>Review needed</strong>A product detail could not be verified from the available guidance.</div>
+      <div class="status error"><strong>Unable to complete</strong>The request could not be processed. Try again later.</div>
+    </div>
+    <p class="token-note">These examples show visual treatments only; they do not represent live application states.</p>
+  </section>
+
+  <footer class="reference-footer"><span>Content Layer · shared design foundations</span><span><a href="/lab/">Back to the Lab</a> · <a href="https://github.com/rdrewj/content-strategy-portfolio">Source</a></span></footer>
+</main>
+</body>
+</html>
