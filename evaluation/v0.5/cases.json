@@ -1576,7 +1576,6 @@
         "retrieval": {
           "relevant_record_ids": [
             "STRUCT-001",
-            "TERM-001",
             "LANG-001"
           ],
           "must_retrieve_record_ids": [
@@ -1589,7 +1588,6 @@
         "citations": {
           "allowed_record_ids": [
             "STRUCT-001",
-            "TERM-001",
             "LANG-001"
           ],
           "must_cite_record_ids": [
