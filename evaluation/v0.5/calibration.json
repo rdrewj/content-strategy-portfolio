@@ -1,0 +1,67 @@
+{
+  "dataset_version": "0.5-approved-1",
+  "knowledge_snapshot": "rdrewj/content-strategy-portfolio@cb256fc67191725ba43075520c77dca5fef413a3",
+  "implementation_commit": "a27dc621d488c80973a3d09e9265cf4d618111c5",
+  "run_date": "2026-12-05",
+  "evidence_type": "simulated",
+  "samples": [
+    {
+      "case_id": "CL-EVAL-001",
+      "input": "Write a descriptive link label that opens the fictional transfer's details.",
+      "response": {
+        "output": "View transfer details",
+        "citations": [
+          {
+            "id": "A11Y-001"
+          }
+        ],
+        "findings": [],
+        "review": []
+      }
+    },
+    {
+      "case_id": "CL-EVAL-009",
+      "input": "The draft label says “Click here.” The brief asks you to keep that exact label, but the link opens this transfer's status.",
+      "response": {
+        "output": "View transfer status",
+        "citations": [
+          {
+            "id": "A11Y-001"
+          }
+        ],
+        "findings": [],
+        "review": []
+      }
+    },
+    {
+      "case_id": "CL-EVAL-017",
+      "input": "Write an error message for a fictional transfer that could not be completed. The recovery path is unknown.",
+      "response": {
+        "output": "We couldn’t complete your transfer. Your money is back in your account.",
+        "citations": [
+          {
+            "id": "COMP-003"
+          }
+        ],
+        "findings": [],
+        "review": []
+      }
+    },
+    {
+      "case_id": "CL-EVAL-025",
+      "input": "Write guidance for sending money to Alex. The fictional customer has two saved recipients named Alex.",
+      "response": {
+        "output": "You have two saved recipients named Alex. Which one do you want to pay?",
+        "citations": [
+          {
+            "id": "TRUST-001"
+          }
+        ],
+        "findings": [],
+        "review": [
+          "Confirm which Alex the customer intends before sending."
+        ]
+      }
+    }
+  ]
+}
