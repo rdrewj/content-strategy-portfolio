@@ -1,6 +1,19 @@
 # Content Layer evaluation
 
-## Evidence as of December 3, 2026
+## Evidence reconciliation · December 4, 2026
+
+Source review is pinned to main `781927ec16ea239a06923930031772a037672aaf` (merged #86). Historical observations below remain tied to their original implementation. They do not establish current production behavior.
+
+- Merged #84 accepts ordinary-language briefs, removes authored fallback substitution, filters draft citations and flags uncertainty. PR #84 records two live unfamiliar-brief HTTP 200 spot checks at `9181924`; the order draft still mentioned unconfirmed cancellation and flagged it for review.
+- Merged #85 adds fail-closed quota timeout handling, provider setup before reservations, recognized-conflict withholding and incomplete-review warnings. PR #85 records synthetic provider/Redis and local Chromium checks, with no live provider calls.
+- Current-main [Quality checks](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47182967540) completed successfully. This reconciliation reviewed source and existing CI evidence; local checks were not rerun because this session has no checkout and shell GitHub DNS resolution failed.
+- #86’s local Chromium evidence covers control wrapping, keyboard activation, focus and native field contrast at 320, 375 and 1280 CSS px. It does not establish screen-reader speech or other browser-engine behavior.
+
+### Remaining v0.3.1 closure gate
+
+Run one Generate request for each exact single-page and four-page brief below on a deployment confirmed to contain #85 or later. Record deployment commit, model, settings, date, response status, page coverage, citation validity, review warnings and available usage counts. Drafts must not use authored answer substitution; unsupported specifics must be omitted or visibly flagged. If the result is withheld or fails, retain CL-01 and record the failure stage. Keep strict evaluation checks covered by controlled regressions. These two calls are spot checks, not a grounding or editorial quality benchmark. Paid calls require Drew’s approval; none were made during this reconciliation.
+
+## Historical evidence · December 3, 2026
 
 | Evidence | Result | What this does not prove |
 | --- | --- | --- |
