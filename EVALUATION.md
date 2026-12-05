@@ -120,5 +120,11 @@ Use a short calibration batch before scoring the full corpus. Two reviewers inde
 
 Each run record should identify dataset/schema version, knowledge snapshot, implementation commit, run date, case count, task mode, and evidence type (deterministic, simulated model, or live model). For model runs, record provider/model, relevant settings, sample counts and token/cost data when observable. Do not store credentials or real user content. Label simulated and live results separately. A live-model run or spend requires Drew's approval; establish the deterministic and simulated baseline first.
 
-This is a design contract, not benchmark results. No full case corpus, runner, dashboard, model run, or quality target is claimed complete.
+### Draft corpus status
+
+`evaluation/v0.5/cases.json` now contains 32 synthetic candidate cases: eight each for ordinary, conflicting, missing and ambiguous contexts, spanning retrieval, generation and combined modes. All remain `draft` pending human review; none may be counted in benchmark results yet. Their relevance labels are pinned to the fictional knowledge snapshot in the dataset manifest.
+
+`scripts/check-benchmark.mjs` adds structural and semantic consistency checks to `pnpm check`: duplicate IDs, case/mode coverage, current record-ID references, required/relevant/disallowed relationships, citation-label relationships, known/unknown fact overlap and snapshot consistency. A direct parsed-data check against the current schema and knowledge file passed for all 32 cases. GitHub Actions Quality checks passed on commit `15ac2483c6382e05df44faeffad3fb99e09e657f` (run [47494235511](https://github.com/rdrewj/content-strategy-portfolio/actions/runs/47494235511)), including `pnpm check`. Local `pnpm check` was not run separately because this workspace has no repository checkout.
+
+This is a draft corpus, not benchmark results. No runner, dashboard, model run, approved case, or quality target is claimed complete.
 
