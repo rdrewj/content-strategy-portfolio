@@ -2,10 +2,17 @@
 
 This is a record of completed repository releases, not an assertion that every workflow was exercised against production. Planned work belongs in the [roadmap](ROADMAP.md).
 
-## v0.3.1 · Deployed December 3, 2026
+## v0.4 · In progress
+
+- [#86](https://github.com/rdrewj/content-strategy-portfolio/pull/86) merged wrapping Lab view controls, selected-panel semantics, stronger native field boundaries and visible focus. Local Chromium checks covered 320, 375 and 1280 CSS px; the broader shared design system is still pending.
+
+## v0.3.1 · Reliability patches merged; final live regression pending
 
 - [#81](https://github.com/rdrewj/content-strategy-portfolio/pull/81) shipped structured Studio responses, distinct failure diagnostics, safer formatting, a finite product-claim guard, and controlled regression checks.
-- Production verification confirmed the release was active; both drafting examples still failed at local finding validation. This release improved observability but did not restore generation on those examples. See [Evaluation](EVALUATION.md).
+- Initial production checks of #81 still failed at finding validation. [#82](https://github.com/rdrewj/content-strategy-portfolio/pull/82) separated generation and evaluation contracts; live checks then reached the product-fact guard.
+- [#83](https://github.com/rdrewj/content-strategy-portfolio/pull/83) introduced exact-example authored fallbacks. [#84](https://github.com/rdrewj/content-strategy-portfolio/pull/84) removed them and accepted ordinary-language briefs, returning usable drafts with review warnings and only validated retrieved citations. Its PR records two successful live unfamiliar-brief spot checks on merge `9181924`; these are not a quality rate.
+- [#85](https://github.com/rdrewj/content-strategy-portfolio/pull/85) made quota timeouts fail closed, initialized the provider client before reservations, withheld recognized conflicting wording and surfaced incomplete review notes. Its verification used simulated services, not a live provider.
+- Final live reruns of both original generation briefs on the latest implementation remain pending. See [Evaluation](EVALUATION.md).
 
 ## v0.3
 
