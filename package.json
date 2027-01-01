@@ -9,7 +9,7 @@
     "benchmark:responses": "node scripts/evaluate-responses.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "cheerio": "^1.0.0"
