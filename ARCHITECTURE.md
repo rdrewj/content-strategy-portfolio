@@ -10,7 +10,7 @@ Current implementation was reconciled against main `9e8557a44c404f5fae7335872ea1
 | Knowledge browser | `/lab/` reads `lab/standards.json` directly. Schema 2.0 includes 18 standards, 3 terminology records and 5 component records, including draft records. Records carry IDs, owners, versions, applicability and relationships. |
 | Deterministic evaluator | The Lab's **Standards check** (`lab/engine.js`) filters approved records by component, domain and intent, then tests configured phrases in the browser without an AI provider. It distinguishes automated findings from rules requiring human review. |
 | AI Studio | The **Evaluate with AI** task in `lab/app.js` posts a bounded fictional input, mode and optional context to `/api/content-layer`. The server separately loads, validates and retrieves approved applicable records, excluding governance-only records from model grounding. This is provider-backed and requires human review. |
-| Archived tools | CSX Audit and Copy Clinic remain visible as historical work. Their dedicated API endpoints return 410 by default; this is separate from the Studio API. |
+| Archived tools | CSX Audit and Copy Clinic remain visible as historical work. The crawler is permanently retired. POST requests to `/api/crawl` always return 410. POST requests to `/api/analyze` and `/api/critique` return 410 unless `ENABLE_RETIRED_TOOLS=true`. This flag does not affect the Studio API. |
 
 ## Studio runtime
 
