@@ -1,6 +1,6 @@
 # Drew Johnson portfolio and Content Layer
 
-[rdrewj.com](https://www.rdrewj.com) is a static portfolio with a [Content Layer Lab](https://www.rdrewj.com/lab/), a fictional prototype of a governed enterprise content design system. Its library and deterministic evaluator work without AI; its optional Studio uses Claude with retrieved knowledge, citations and human review. CSX Audit and Copy Clinic are separate, retired prototypes whose APIs return HTTP 410 by default.
+[rdrewj.com](https://www.rdrewj.com) is a static portfolio with a [Content Layer Lab](https://www.rdrewj.com/lab/), a fictional prototype of a governed enterprise content design system. Its library and deterministic evaluator work without AI; its optional Studio uses Claude with retrieved knowledge, citations and human review. CSX Audit and Copy Clinic are separate, retired prototypes whose APIs return HTTP 410 by default. The crawler has been removed. POST requests to `/api/crawl` return 410 even when `ENABLE_RETIRED_TOOLS=true`.
 
 **Current release:** v0.4 is the latest shipped milestone. The v0.5 branch now contains 32 approved synthetic cases and a deterministic retrieval runner (`pnpm benchmark:retrieval`, also included in `pnpm check`). This baseline measures retrieval labels only; model output, claim grounding and editorial quality remain unscored. See the [roadmap](ROADMAP.md) and [evaluation record](EVALUATION.md) for evidence and remaining work.
 

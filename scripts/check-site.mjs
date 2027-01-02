@@ -33,7 +33,7 @@ for (const file of htmlFiles) {
     if (!found) failures.push(`${label}: unresolved link ${href}`);
   }
 }
-for (const path of ['api/analyze.js', 'api/crawl.js', 'api/critique.js']) {
+for (const path of ['api/analyze.js', 'api/critique.js']) {
   const source = await readFile(join(root, path), 'utf8');
   if (!source.includes("ENABLE_RETIRED_TOOLS !== 'true'")) failures.push(`${path}: retired-service guard missing`);
 }
